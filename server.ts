@@ -105,12 +105,24 @@ Bun.serve({
     // Forward headers, method, and body to your binary
     const headers = new Headers(req.headers);
     headers.set("x-forwarded-host", url.host);
+    // The binary keep-alives its sockets; ask it to close after responding
+    // so the upstream body terminates promptly instead of hanging open.
+    headers.set("connection", "close");
 
-    return fetch(targetUrl, {
+    const upstream = await fetch(targetUrl, {
       method: req.method,
       headers,
       body: req.body,
       redirect: "manual",
     });
+
+    // Buffer before returning: streaming the binary's response straight
+    // through can leave the platform with an unterminated body (clients
+    // then see complete headers but an empty body). A buffered response
+    // has a definite end and length, so it always arrives whole.
+    const body = await upstream.arrayBuffer();
+    const resHeaders = new Headers(upstream.headers);
+    resHeaders.delete("content-length");
+    return new Response(body, { status: upstream.status, headers: resHeaders });
   },
 });
