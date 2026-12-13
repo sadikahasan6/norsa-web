@@ -2,7 +2,10 @@
 import { chmodSync, copyFileSync, existsSync, mkdirSync } from "node:fs";
 import { basename, join } from "node:path";
 
-const INTERNAL_PORT = 8080;
+// The binary's port must not collide with the port Bun.serve itself binds
+// (the platform assigns it via $PORT, commonly 8080): if both want the same
+// port, the binary dies with EADDRINUSE and every request times out here.
+const INTERNAL_PORT = 18080;
 const ROOT_DIR = process.cwd();
 const BIN_PATH = join(ROOT_DIR, "norsa-server");
 
@@ -61,8 +64,9 @@ function ensureServerRunning() {
       stderr: "inherit",
     });
 
-    // Wait for the binary's HTTP server to accept connections (up to 3s)
-    for (let i = 0; i < 60; i++) {
+    // Wait for the binary's HTTP server to accept connections (up to 5s:
+    // cold starts walk the whole bundle before listening)
+    for (let i = 0; i < 100; i++) {
       try {
         await fetch(`http://127.0.0.1:${INTERNAL_PORT}/`);
         return;
@@ -81,6 +85,10 @@ function ensureServerRunning() {
 }
 
 Bun.serve({
+  // Bind the platform-assigned port explicitly; the default would also
+  // read $PORT, but being explicit keeps the internal binary port above
+  // the only other listener in play.
+  port: Number(process.env.PORT || 3000),
   async fetch(req) {
     try {
       await ensureServerRunning();
