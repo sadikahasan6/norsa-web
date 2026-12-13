@@ -121,6 +121,11 @@ Bun.serve({
     // then see complete headers but an empty body). A buffered response
     // has a definite end and length, so it always arrives whole.
     const body = await upstream.arrayBuffer();
+    console.log(
+      `proxy ${req.method} ${url.pathname} -> status=${upstream.status} ` +
+        `cl=${upstream.headers.get("content-length")} enc=${upstream.headers.get("content-encoding")} ` +
+        `body=${body.byteLength}`,
+    );
     const resHeaders = new Headers(upstream.headers);
     resHeaders.delete("content-length");
     return new Response(body, { status: upstream.status, headers: resHeaders });
