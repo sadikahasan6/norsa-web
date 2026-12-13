@@ -1,0 +1,8 @@
+{
+  "name": "norsa-server",
+  "version": "0.0.8",
+  "private": true,
+  "author": "norsa",
+  "license": "ISC",
+  "type": "commonjs"
+}

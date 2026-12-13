@@ -1,0 +1,3 @@
+<Button variant="destructive" size="sm" data-alert-dialog-close>
+	<slot />
+</Button>

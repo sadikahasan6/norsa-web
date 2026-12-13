@@ -1,0 +1,10 @@
+<norsa:script>
+const baseline = "relative w-full overflow-hidden";
+
+	type ratio = default("16/9");
+</norsa:script>
+
+<div class="{baseline}" style="aspect-ratio: {ratio}">
+	{#if ratio}{/if}
+	<slot />
+</div>

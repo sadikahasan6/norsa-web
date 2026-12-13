@@ -1,0 +1,3 @@
+<Button variant="outline" size="sm" data-alert-dialog-close>
+	<slot />
+</Button>
