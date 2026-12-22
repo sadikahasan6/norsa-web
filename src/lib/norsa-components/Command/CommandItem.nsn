@@ -1,6 +1,6 @@
 <norsa:script>
 	const baseline =
-		"relative flex w-full cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm text-slate-900 outline-none transition-colors hover:bg-slate-100 dark:text-slate-50 dark:hover:bg-slate-800";
+		"relative flex w-full cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm text-slate-900 outline-none transition-colors hover:bg-slate-100 dark:text-zinc-50 dark:hover:bg-zinc-800";
 
 	type href = default("");
 	type disabled = default("false");

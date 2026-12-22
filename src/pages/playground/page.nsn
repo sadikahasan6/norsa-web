@@ -7,7 +7,7 @@
         greeting: {
             template: `<div class="rounded-xl border border-slate-200 p-5">
   <h3 class="text-lg font-semibold">Hello, {name}!</h3>
-  <p class="text-sm text-slate-600 dark:text-slate-400">{role} · {city}</p>
+  <p class="text-sm text-slate-600 dark:text-zinc-400">{role} · {city}</p>
 </div>`,
             state: `{\n  "name": "Ada",\n  "role": "Zig engineer",\n  "city": "Dhaka"\n}`
         },
@@ -23,7 +23,7 @@
             template: `{#if signedIn}
   <p class="text-emerald-700 dark:text-emerald-400">Welcome back, {user.name}.</p>
 {:else}
-  <p class="text-slate-600 dark:text-slate-400">Please sign in to continue.</p>
+  <p class="text-slate-600 dark:text-zinc-400">Please sign in to continue.</p>
 {/if}`,
             state: `{\n  "signedIn": true,\n  "user": { "name": "Sadik" }\n}`
         },
@@ -32,7 +32,7 @@
   {#each groups as group}
     <div class="rounded-lg border border-slate-200 p-3">
       <p class="font-semibold">{group.title}</p>
-      <ul class="mt-1 space-y-1 text-sm text-slate-600 dark:text-slate-400">
+      <ul class="mt-1 space-y-1 text-sm text-slate-600 dark:text-zinc-400">
         {#each group.items as item}
           <li>· {item}</li>
         {/each}
@@ -48,7 +48,7 @@
   {#if items.length}
     <ul class="space-y-1">
       {#each items as item}
-        <li class="rounded-md bg-slate-100 px-3 py-1.5 text-sm dark:bg-slate-800">{item.label}: {item.value}</li>
+        <li class="rounded-md bg-slate-100 px-3 py-1.5 text-sm dark:bg-zinc-800">{item.label}: {item.value}</li>
       {/each}
     </ul>
   {:else}
@@ -150,7 +150,7 @@
         document.getElementById("play-state").value = preset.state;
         const buttons = document.querySelectorAll("[data-preset]");
         for (const button of buttons) {
-            button.className = "rounded-lg px-3 py-1.5 text-xs font-medium transition-colors " + (button.getAttribute("data-preset") === name ? "bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900" : "text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800");
+            button.className = "rounded-lg px-3 py-1.5 text-xs font-medium transition-colors " + (button.getAttribute("data-preset") === name ? "bg-slate-900 text-white dark:bg-zinc-100 dark:text-zinc-900" : "text-slate-600 hover:bg-slate-100 dark:text-zinc-400 dark:hover:bg-zinc-800");
         }
         render();
     }
@@ -170,20 +170,20 @@
 <section class="mx-auto max-w-6xl px-6 py-20">
 <Badge variant="secondary">Try it live</Badge>
 <h1 class="mt-4 text-4xl font-bold tracking-tight">Playground</h1>
-<p class="mt-4 text-lg leading-7 text-slate-600 dark:text-slate-400">
+<p class="mt-4 text-lg leading-7 text-slate-600 dark:text-zinc-400">
     Type a template and some state, then press <Kbd>Run</Kbd>. This page is a small copy of the binding rules: <code class="font-mono">&#123;expr&#125;</code>, <code class="font-mono">&#123;#if&#125;</code> and <code class="font-mono">&#123;#each&#125;</code>. It is not the real compiler, so events and components do not run here.
 </p>
 
-<ol class="mt-8 grid gap-3 text-sm leading-6 text-slate-600 sm:grid-cols-3 dark:text-slate-400">
-    <li class="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+<ol class="mt-8 grid gap-3 text-sm leading-6 text-slate-600 sm:grid-cols-3 dark:text-zinc-400">
+    <li class="rounded-xl border border-slate-200 p-4 dark:border-zinc-800">
         <span class="font-semibold text-slate-900 dark:text-white">1. Pick a preset</span><br />
         Each preset shows one idea: text, a loop, a condition, or nesting.
     </li>
-    <li class="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+    <li class="rounded-xl border border-slate-200 p-4 dark:border-zinc-800">
         <span class="font-semibold text-slate-900 dark:text-white">2. Edit the two boxes</span><br />
         The left box is the template. The box below it is the state, as JSON.
     </li>
-    <li class="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+    <li class="rounded-xl border border-slate-200 p-4 dark:border-zinc-800">
         <span class="font-semibold text-slate-900 dark:text-white">3. Press Run</span><br />
         The right side shows the result and the HTML it produced.
     </li>
@@ -200,38 +200,38 @@
 
 <div class="mt-5 grid gap-5 lg:grid-cols-2">
     <div class="min-w-0 space-y-5">
-        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-            <div class="flex items-center justify-between border-b border-slate-200 px-4 py-2.5 font-mono text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">
+        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+            <div class="flex items-center justify-between border-b border-slate-200 px-4 py-2.5 font-mono text-xs text-slate-600 dark:border-zinc-800 dark:text-zinc-400">
                 <span>template.nsn</span>
                 <span class="text-emerald-700 dark:text-emerald-400">{activePreset}</span>
             </div>
             <textarea id="play-source" rows="11" class="w-full resize-y bg-transparent px-4 py-3 font-mono text-sm leading-6 outline-none"></textarea>
         </div>
-        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-            <div class="border-b border-slate-200 px-4 py-2.5 font-mono text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">state.json</div>
+        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+            <div class="border-b border-slate-200 px-4 py-2.5 font-mono text-xs text-slate-600 dark:border-zinc-800 dark:text-zinc-400">state.json</div>
             <textarea id="play-state" rows="8" class="w-full resize-y bg-transparent px-4 py-3 font-mono text-sm leading-6 outline-none"></textarea>
         </div>
         <div class="flex flex-wrap items-center gap-3">
             <Button onclick={render}>Run</Button>
             <Button variant="ghost" onclick={()=> loadPreset(activePreset)}>Reset this preset</Button>
-            <span class="text-xs text-slate-500 dark:text-slate-400">or <Kbd>Ctrl</Kbd> + <Kbd>Enter</Kbd></span>
+            <span class="text-xs text-slate-500 dark:text-zinc-400">or <Kbd>Ctrl</Kbd> + <Kbd>Enter</Kbd></span>
         </div>
         <div id="play-error" class="min-h-5 font-mono text-xs text-red-600 dark:text-red-400"></div>
     </div>
 
     <div class="min-w-0 space-y-5">
-        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-            <div class="border-b border-slate-200 px-4 py-2.5 font-mono text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">preview</div>
+        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+            <div class="border-b border-slate-200 px-4 py-2.5 font-mono text-xs text-slate-600 dark:border-zinc-800 dark:text-zinc-400">preview</div>
             <div id="play-preview" class="min-h-64 px-4 py-4"></div>
         </div>
-        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 dark:border-slate-800">
-            <div class="border-b border-slate-800 px-4 py-2.5 font-mono text-xs text-slate-400">rendered HTML</div>
+        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-zinc-950 dark:border-zinc-800">
+            <div class="border-b border-zinc-800 px-4 py-2.5 font-mono text-xs text-zinc-400">rendered HTML</div>
             <pre id="play-output" class="max-h-64 overflow-auto px-4 py-4 font-mono text-xs leading-6 text-emerald-300"></pre>
         </div>
     </div>
 </div>
 
-<div class="mt-8 rounded-xl border border-slate-200 p-5 text-sm leading-6 text-slate-600 dark:border-slate-800 dark:text-slate-400">
+<div class="mt-8 rounded-xl border border-slate-200 p-5 text-sm leading-6 text-slate-600 dark:border-zinc-800 dark:text-zinc-400">
     The real compiler also handles attribute bindings, event listeners, component expansion, scoped component state, and client-side navigation. Read <a href="/docs/templates" class="font-medium text-emerald-700 underline-offset-4 hover:underline dark:text-emerald-400">Templates & components</a> for the full model.
 </div>
 </section>

@@ -1,5 +1,5 @@
 <norsa:script>
-const baseline = "animate-pulse rounded-md bg-slate-200 dark:bg-slate-800";
+const baseline = "animate-pulse rounded-md bg-slate-200 dark:bg-zinc-800";
 
 </norsa:script>
 

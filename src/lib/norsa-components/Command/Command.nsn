@@ -1,6 +1,6 @@
 <norsa:script>
 	const baseline =
-		"flex h-full w-full flex-col overflow-hidden rounded-md bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-50";
+		"flex h-full w-full flex-col overflow-hidden rounded-md bg-white text-slate-900 dark:bg-zinc-950 dark:text-zinc-50";
 
 	// Typing filters the items (inline `display`, because a `flex` class beats
 	// `[hidden]`); groups, separators and the empty state follow the results.

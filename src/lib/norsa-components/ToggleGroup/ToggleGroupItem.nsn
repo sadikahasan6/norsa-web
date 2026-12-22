@@ -10,7 +10,7 @@
 	data-value="{value}"
 	data-pressed="{pressed}"
 	aria-pressed="{pressed}"
-	class="inline-flex items-center justify-center gap-1.5 rounded-md text-sm font-medium transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400/40 text-slate-600 dark:hover:bg-slate-800 dark:text-slate-400 {size === 'icon' ? 'size-8 px-0' : 'h-8 px-3'}"
+	class="inline-flex items-center justify-center gap-1.5 rounded-md text-sm font-medium transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400/40 text-slate-600 dark:hover:bg-zinc-800 dark:text-zinc-400 {size === 'icon' ? 'size-8 px-0' : 'h-8 px-3'}"
 >
 	<slot />
 </button>

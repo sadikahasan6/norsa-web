@@ -2,7 +2,7 @@
 	type href = default("#");
 	type label = default("");
 
-	const baseline = "text-sm text-slate-600 transition-colors hover:text-slate-900 hover:underline underline-offset-4 dark:text-slate-400 dark:hover:text-white";
+	const baseline = "text-sm text-slate-600 transition-colors hover:text-slate-900 hover:underline underline-offset-4 dark:text-zinc-400 dark:hover:text-white";
 </norsa:script>
 
 <a href="{href}" class="{baseline}">{label}</a>

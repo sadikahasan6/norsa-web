@@ -152,14 +152,14 @@
 	data-name="{name}"
 	class="relative w-full select-none py-2"
 >
-	<div data-slider-track class="relative h-2 w-full cursor-pointer rounded-full bg-slate-200 dark:bg-slate-800">
-		<div data-slider-range class="absolute h-2 rounded-full bg-slate-900 dark:bg-slate-50" style="left: 0%; right: 100%;"></div>
+	<div data-slider-track class="relative h-2 w-full cursor-pointer rounded-full bg-slate-200 dark:bg-zinc-800">
+		<div data-slider-range class="absolute h-2 rounded-full bg-slate-900 dark:bg-zinc-50" style="left: 0%; right: 100%;"></div>
 		<div
 			data-slider-thumb
 			role="slider"
 			tabindex="0"
 			aria-orientation="horizontal"
-			class="absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 cursor-grab rounded-full border-2 border-slate-900 bg-white shadow-sm transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-slate-50 dark:bg-slate-950"
+			class="absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 cursor-grab rounded-full border-2 border-slate-900 bg-white shadow-sm transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-zinc-50 dark:bg-zinc-950"
 			style="left: 50%;"
 		></div>
 		{#if value2}
@@ -168,7 +168,7 @@
 				role="slider"
 				tabindex="0"
 				aria-orientation="horizontal"
-				class="absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 cursor-grab rounded-full border-2 border-slate-900 bg-white shadow-sm transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-slate-50 dark:bg-slate-950"
+				class="absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 cursor-grab rounded-full border-2 border-slate-900 bg-white shadow-sm transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-zinc-50 dark:bg-zinc-950"
 				style="left: 50%;"
 			></div>
 		{/if}

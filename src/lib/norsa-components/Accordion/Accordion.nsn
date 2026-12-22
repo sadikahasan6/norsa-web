@@ -36,7 +36,7 @@
 				panel.setAttribute("aria-labelledby", headerId);
 				header.tabIndex = 0;
 				header.style.cursor = "pointer";
-				header.classList.add("transition-colors", "hover:bg-slate-50", "focus-visible:outline-none", "focus-visible:ring-2", "focus-visible:ring-slate-400/40", "dark:hover:bg-slate-800/60");
+				header.classList.add("transition-colors", "hover:bg-slate-50", "focus-visible:outline-none", "focus-visible:ring-2", "focus-visible:ring-slate-400/40", "dark:hover:bg-zinc-800/60");
 
 				panel.style.overflow = "hidden";
 				panel.style.height = "0px";
@@ -45,7 +45,7 @@
 
 				const chevron = document.createElement("span");
 				chevron.setAttribute("data-accordion-chevron", "");
-				chevron.className = "ml-3 inline-flex size-4 shrink-0 items-center justify-center text-slate-500 transition-transform duration-200 dark:text-slate-400";
+				chevron.className = "ml-3 inline-flex size-4 shrink-0 items-center justify-center text-slate-500 transition-transform duration-200 dark:text-zinc-400";
 				chevron.innerHTML = '<svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"></path></svg>';
 				header.appendChild(chevron);
 
@@ -137,6 +137,6 @@
 	});
 </norsa:script>
 
-<div data-accordion data-type="{type}" data-collapsible="{collapsible}" class="w-full overflow-hidden divide-y divide-slate-200 rounded-lg border border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+<div data-accordion data-type="{type}" data-collapsible="{collapsible}" class="w-full overflow-hidden divide-y divide-slate-200 rounded-lg border border-slate-200 dark:divide-zinc-800 dark:border-zinc-800">
 	<slot />
 </div>

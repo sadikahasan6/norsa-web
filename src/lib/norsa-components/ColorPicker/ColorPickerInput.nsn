@@ -11,5 +11,5 @@
 	spellcheck="false"
 	autocomplete="off"
 	aria-label="Hex color"
-	class="h-9 w-28 rounded-md border border-slate-200 bg-transparent px-3 font-mono text-sm uppercase shadow-xs transition-colors placeholder:text-slate-500 focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-400/40 dark:border-slate-800 {className}"
+	class="h-9 w-28 rounded-md border border-slate-200 bg-transparent px-3 font-mono text-sm uppercase shadow-xs transition-colors placeholder:text-slate-500 focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-400/40 dark:border-zinc-800 {className}"
 />

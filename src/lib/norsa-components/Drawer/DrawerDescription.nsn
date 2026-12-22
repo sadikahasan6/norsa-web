@@ -1,5 +1,5 @@
 <norsa:script>
-	type className = default("text-sm text-slate-600 dark:text-slate-400");
+	type className = default("text-sm text-slate-600 dark:text-zinc-400");
 </norsa:script>
 
 <p data-drawer-description class="{className}">

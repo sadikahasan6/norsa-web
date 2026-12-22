@@ -43,10 +43,10 @@
 		const base =
 			"relative flex size-9 items-center justify-center rounded-md p-0 text-sm transition-colors";
 		const outside = cell.outside ? " text-slate-400 opacity-50" : "";
-		const today = cell.isToday && !cell.isSelected ? " ring-1 ring-slate-300 dark:ring-slate-700" : "";
+		const today = cell.isToday && !cell.isSelected ? " ring-1 ring-slate-300 dark:ring-zinc-700" : "";
 		const selected = cell.isSelected
-			? " bg-slate-900 text-slate-50 dark:bg-slate-50 dark:text-slate-900"
-			: " hover:bg-slate-100 dark:hover:bg-slate-800";
+			? " bg-slate-900 text-slate-50 dark:bg-zinc-50 dark:text-zinc-900"
+			: " hover:bg-slate-100 dark:hover:bg-zinc-800";
 		return base + outside + today + selected;
 	}
 
@@ -72,7 +72,7 @@
 		if (gridEl) {
 			let html = "";
 			for (let w = 0; w < weekdays.length; w += 1) {
-				html += `<div class="mb-1 flex size-9 items-center justify-center text-xs font-normal text-slate-500 dark:text-slate-400">${weekdays[w]}</div>`;
+				html += `<div class="mb-1 flex size-9 items-center justify-center text-xs font-normal text-slate-500 dark:text-zinc-400">${weekdays[w]}</div>`;
 			}
 			for (let c = 0; c < cells.length; c += 1) {
 				const cell = cells[c];
@@ -119,8 +119,8 @@
 		render();
 		if (labelEl) {
 			labelEl.textContent = format(key);
-			labelEl.classList.remove("text-slate-500", "dark:text-slate-400");
-			labelEl.classList.add("text-slate-900", "dark:text-slate-50");
+			labelEl.classList.remove("text-slate-500", "dark:text-zinc-400");
+			labelEl.classList.add("text-slate-900", "dark:text-zinc-50");
 		}
 		if (pickerEl) pickerEl.setAttribute("data-value", key);
 		closePanel();
@@ -158,8 +158,8 @@
 			viewMonth = parts[1] - 1;
 			selectedKey = start;
 			labelEl.textContent = format(start);
-			labelEl.classList.remove("text-slate-500", "dark:text-slate-400");
-			labelEl.classList.add("text-slate-900", "dark:text-slate-50");
+			labelEl.classList.remove("text-slate-500", "dark:text-zinc-400");
+			labelEl.classList.add("text-slate-900", "dark:text-zinc-50");
 		} else {
 			viewYear = now.getFullYear();
 			viewMonth = now.getMonth();
@@ -204,10 +204,10 @@
 		type="button"
 		data-date-picker-trigger
 		aria-expanded="false"
-		class="inline-flex h-9 w-55 items-center justify-between gap-2 rounded-md border border-slate-200 bg-white px-3 text-left text-sm shadow-xs transition-colors focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-400/40 dark:border-slate-800 dark:bg-slate-950"
+		class="inline-flex h-9 w-55 items-center justify-between gap-2 rounded-md border border-slate-200 bg-white px-3 text-left text-sm shadow-xs transition-colors focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-400/40 dark:border-zinc-800 dark:bg-zinc-950"
 	>
-		<span data-date-picker-label class="truncate text-slate-500 dark:text-slate-400">{placeholder}</span>
-		<svg class="size-4 shrink-0 text-slate-500 dark:text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<span data-date-picker-label class="truncate text-slate-500 dark:text-zinc-400">{placeholder}</span>
+		<svg class="size-4 shrink-0 text-slate-500 dark:text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 			<path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z"></path>
 			<path d="M16 3v4"></path>
 			<path d="M8 3v4"></path>
@@ -218,14 +218,14 @@
 	</button>
 	<div
 		data-date-picker-panel
-		class="absolute left-0 top-full z-50 mt-2 hidden w-70 scale-95 rounded-md border border-slate-200 bg-white p-3 text-slate-900 opacity-0 shadow-md transition-all duration-150 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-50"
+		class="absolute left-0 top-full z-50 mt-2 hidden w-70 scale-95 rounded-md border border-slate-200 bg-white p-3 text-slate-900 opacity-0 shadow-md transition-all duration-150 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50"
 	>
 		<div class="flex w-full items-center justify-between gap-1 pb-3 pt-0.5">
 			<button
 				type="button"
 				data-date-picker-prev
 				aria-label="Previous month"
-				class="inline-flex size-7 items-center justify-center rounded-md border-0 bg-transparent p-0 hover:bg-slate-100 dark:hover:bg-slate-800"
+				class="inline-flex size-7 items-center justify-center rounded-md border-0 bg-transparent p-0 hover:bg-slate-100 dark:hover:bg-zinc-800"
 			>
 				<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6l6 6"></path></svg>
 			</button>
@@ -233,7 +233,7 @@
 				<select
 					data-date-picker-month
 					aria-label="Month"
-					class="h-7 rounded-md border border-slate-200 bg-white px-2 text-xs dark:border-slate-800 dark:bg-slate-950"
+					class="h-7 rounded-md border border-slate-200 bg-white px-2 text-xs dark:border-zinc-800 dark:bg-zinc-950"
 				>
 					<option value="0">January</option><option value="1">February</option><option value="2">March</option><option value="3">April</option>
 					<option value="4">May</option><option value="5">June</option><option value="6">July</option><option value="7">August</option>
@@ -242,7 +242,7 @@
 				<select
 					data-date-picker-year
 					aria-label="Year"
-					class="h-7 rounded-md border border-slate-200 bg-white px-2 text-xs dark:border-slate-800 dark:bg-slate-950"
+					class="h-7 rounded-md border border-slate-200 bg-white px-2 text-xs dark:border-zinc-800 dark:bg-zinc-950"
 				>
 					<option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option>
 				</select>
@@ -251,7 +251,7 @@
 				type="button"
 				data-date-picker-next
 				aria-label="Next month"
-				class="inline-flex size-7 items-center justify-center rounded-md border-0 bg-transparent p-0 hover:bg-slate-100 dark:hover:bg-slate-800"
+				class="inline-flex size-7 items-center justify-center rounded-md border-0 bg-transparent p-0 hover:bg-slate-100 dark:hover:bg-zinc-800"
 			>
 				<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"></path></svg>
 			</button>

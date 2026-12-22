@@ -10,6 +10,6 @@
 	data-color={value}
 	aria-label={label || value}
 	title={label || value}
-	class="size-6 rounded-full border border-slate-200 shadow-xs transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-slate-700 {className}"
+	class="size-6 rounded-full border border-slate-200 shadow-xs transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-zinc-700 {className}"
 	style="background-color: {value}"
 ></button>

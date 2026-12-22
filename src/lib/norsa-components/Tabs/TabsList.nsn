@@ -1,6 +1,6 @@
 <norsa:script>
 	const baseline =
-			"inline-flex h-9 items-center justify-center rounded-lg bg-slate-100 p-1 text-slate-600 dark:bg-slate-800 dark:text-slate-400";
+			"inline-flex h-9 items-center justify-center rounded-lg bg-slate-100 p-1 text-slate-600 dark:bg-zinc-800 dark:text-zinc-400";
 
 
 	onMount(() => {
@@ -44,9 +44,9 @@
 					trigger.setAttribute("data-active", on ? "true" : "false");
 					trigger.tabIndex = on ? 0 : -1;
 					if (on) {
-						trigger.classList.add("bg-white", "text-slate-900", "shadow-xs", "dark:bg-slate-950", "dark:text-slate-50");
+						trigger.classList.add("bg-white", "text-slate-900", "shadow-xs", "dark:bg-zinc-950", "dark:text-zinc-50");
 					} else {
-						trigger.classList.remove("bg-white", "text-slate-900", "shadow-xs", "dark:bg-slate-950", "dark:text-slate-50");
+						trigger.classList.remove("bg-white", "text-slate-900", "shadow-xs", "dark:bg-zinc-950", "dark:text-zinc-50");
 					}
 				}
 				for (let p = 0; p < panels.length; p += 1) {

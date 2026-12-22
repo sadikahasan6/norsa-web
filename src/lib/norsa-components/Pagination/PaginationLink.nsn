@@ -6,7 +6,7 @@
 <button
 	type="button"
 	aria-current="{isActive === 'true' || isActive === true ? 'page' : ''}"
-	class="inline-flex size-9 items-center justify-center rounded-md border text-sm font-medium transition-colors {isActive === 'true' || isActive === true ? 'border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-950' : 'border-transparent hover:bg-slate-100 dark:hover:bg-slate-800'} {className}"
+	class="inline-flex size-9 items-center justify-center rounded-md border text-sm font-medium transition-colors {isActive === 'true' || isActive === true ? 'border-slate-200 bg-white shadow-xs dark:border-zinc-800 dark:bg-zinc-950' : 'border-transparent hover:bg-slate-100 dark:hover:bg-zinc-800'} {className}"
 >
 	<slot />
 </button>

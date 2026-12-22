@@ -679,6 +679,6 @@
 <div class="{baseline} {className}" data-slot="barcode">
 	<div id="{uid}" data-norsa-barcode="{format}" aria-label="Barcode"></div>
 	{#if label != "" && label != "show" && label != "true"}
-		<span class="text-[10px] font-mono text-slate-500 dark:text-slate-400">{label}</span>
+		<span class="text-[10px] font-mono text-slate-500 dark:text-zinc-400">{label}</span>
 	{/if}
 </div>

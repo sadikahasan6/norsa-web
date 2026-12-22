@@ -186,9 +186,9 @@
                     Ship web apps at
                     <span class="bg-gradient-to-r from-emerald-500 to-sky-500 bg-clip-text text-transparent">native speed.</span>
                 </h1>
-                <p class="norsa-fade-up norsa-delay-3 mx-auto mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-lg dark:text-slate-400 lg:mx-0">
-                    Build web apps from plain files. Pages are <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-sm dark:bg-slate-800">.nsn</code> files,
-                    57 components need no imports, and production is one small binary. The framework is built with Zig — you never install Zig, npm, or Python to develop or deploy an app.
+                <p class="norsa-fade-up norsa-delay-3 mx-auto mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-lg dark:text-zinc-400 lg:mx-0">
+                    Build web apps from plain files. Pages are <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-sm dark:bg-zinc-800">.nsn</code> files,
+                    59 components need no imports, and production is one small binary. The framework is built with Zig — you never install Zig, npm, or Python to develop or deploy an app.
                 </p>
                 <div class="norsa-fade-up norsa-delay-4 mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                     <Button href="/tutorials" size="lg">Start building →</Button>
@@ -202,8 +202,8 @@
         </div>
 
         <div class="norsa-fade-up norsa-delay-4 mx-auto mt-6 max-w-4xl">
-            <div class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 shadow-2xl shadow-slate-300/40 dark:border-slate-800 dark:shadow-slate-950/60">
-                <div class="flex items-center gap-2 border-b border-slate-800 px-4 py-3">
+            <div class="overflow-hidden rounded-2xl border border-slate-200 bg-zinc-950 shadow-2xl shadow-slate-300/40 dark:border-zinc-800 dark:shadow-zinc-950/60">
+                <div class="flex items-center gap-2 border-b border-zinc-800 px-4 py-3">
                     <span class="h-3 w-3 rounded-full bg-red-400"></span>
                     <span class="h-3 w-3 rounded-full bg-amber-400"></span>
                     <span class="h-3 w-3 rounded-full bg-emerald-400"></span>
@@ -212,7 +212,7 @@
                 <pre class="overflow-x-auto px-6 py-6 font-mono text-sm leading-7 text-slate-200"><code><span class="text-emerald-400">$</span> ns init
 created src/pages, src/lib, .env
 <span class="text-emerald-400">$</span> ns dev
-<span class="text-slate-400">→</span> http://127.0.0.1:8080
+<span class="text-slate-400">→</span> http://127.0.0.1:6677
 <span class="text-emerald-400">$</span> ns build --binary
 Built 8 routes, 1 asset into dist/
 Standalone production server: my-app <span class="text-slate-400">(~28 MB)</span></code></pre>
@@ -220,7 +220,7 @@ Standalone production server: my-app <span class="text-slate-400">(~28 MB)</span
         </div>
     </section>
 
-    <section class="border-y border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-900/40 norsa-reveal">
+    <section class="border-y border-slate-200 bg-slate-50/70 dark:border-zinc-800 dark:bg-zinc-900/40 norsa-reveal">
         <div class="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-6 py-10 text-center md:grid-cols-4">
             <StatItem value="57" label="norsa-components" />
             <StatItem value="6,287" label="Tabler icons" />
@@ -233,7 +233,7 @@ Standalone production server: my-app <span class="text-slate-400">(~28 MB)</span
         <div class="max-w-2xl">
             <Badge variant="secondary">Benchmarks</Badge>
             <h2 class="mt-4 text-3xl font-bold tracking-tight md:text-4xl">Fast, and measured.</h2>
-            <p class="mt-4 leading-7 text-slate-600 dark:text-slate-400">
+            <p class="mt-4 leading-7 text-slate-600 dark:text-zinc-400">
                 Median of 3 runs (50 connections × 10 s, autocannon) on loopback over a 2012 dual-core laptop — the same machine that builds the releases. Indicative, not cherry-picked: the full comparison against Axum, Ziex, SvelteKit, Laravel Rust, and Django is on the benchmarks page.
             </p>
         </div>
@@ -253,7 +253,7 @@ Standalone production server: my-app <span class="text-slate-400">(~28 MB)</span
         <div class="max-w-2xl">
             <Badge variant="secondary">Why Norsa</Badge>
             <h2 class="mt-4 text-3xl font-bold tracking-tight md:text-4xl">Everything you need. Nothing you don't.</h2>
-            <p class="mt-4 leading-7 text-slate-600 dark:text-slate-400">
+            <p class="mt-4 leading-7 text-slate-600 dark:text-zinc-400">
                 One CLI, one bundle, one binary. Norsa keeps the developer loop instant and the production path boringly simple.
             </p>
         </div>
@@ -268,12 +268,12 @@ Standalone production server: my-app <span class="text-slate-400">(~28 MB)</span
         </div>
     </section>
 
-    <section class="border-y border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-900/40">
+    <section class="border-y border-slate-200 bg-slate-50/70 dark:border-zinc-800 dark:bg-zinc-900/40">
         <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 lg:grid-cols-2">
             <div>
                 <Badge variant="secondary">Write less glue</Badge>
                 <h2 class="mt-4 text-3xl font-bold tracking-tight md:text-4xl">Templates that feel like HTML.</h2>
-                <p class="mt-4 leading-7 text-slate-600 dark:text-slate-400">
+                <p class="mt-4 leading-7 text-slate-600 dark:text-zinc-400">
                     Components are just <code class="font-mono text-sm">.nsn</code> files. Props are declared in a script block, children arrive through <code class="font-mono text-sm">&lt;slot /&gt;</code>, and there is no import graph to manage.
                 </p>
                 <div class="mt-6">
@@ -281,9 +281,9 @@ Standalone production server: my-app <span class="text-slate-400">(~28 MB)</span
                 </div>
             </div>
 
-            <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg dark:border-slate-800 dark:bg-slate-900">
-                <div class="border-b border-slate-200 px-5 py-3 font-mono text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">src/pages/page.nsn</div>
-                <pre class="overflow-x-auto px-5 py-5 font-mono text-sm leading-7 text-slate-700 dark:text-slate-300"><code><span class="text-violet-600 dark:text-violet-300">&lt;norsa:script&gt;</span>
+            <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg dark:border-zinc-800 dark:bg-zinc-900">
+                <div class="border-b border-slate-200 px-5 py-3 font-mono text-xs text-slate-600 dark:border-zinc-800 dark:text-zinc-400">src/pages/page.nsn</div>
+                <pre class="overflow-x-auto px-5 py-5 font-mono text-sm leading-7 text-slate-700 dark:text-zinc-300"><code><span class="text-violet-600 dark:text-violet-300">&lt;norsa:script&gt;</span>
   <span class="text-sky-700 dark:text-sky-300">let</span> name = <span class="text-emerald-700 dark:text-emerald-300">"world"</span>;
 <span class="text-violet-600 dark:text-violet-300">&lt;/norsa:script&gt;</span>
 
@@ -297,15 +297,15 @@ Standalone production server: my-app <span class="text-slate-400">(~28 MB)</span
     <section class="mx-auto max-w-6xl px-6 py-20 norsa-reveal">
         <div class="max-w-2xl">
             <Badge variant="secondary">Components</Badge>
-            <h2 class="mt-4 text-3xl font-bold tracking-tight md:text-4xl">57 components. Zero imports.</h2>
-            <p class="mt-4 leading-7 text-slate-600 dark:text-slate-400">
+            <h2 class="mt-4 text-3xl font-bold tracking-tight md:text-4xl">59 components. Zero imports.</h2>
+            <p class="mt-4 leading-7 text-slate-600 dark:text-zinc-400">
                 <code class="font-mono text-sm">ns init</code> copies the norsa-components library into <code class="font-mono text-sm">src/lib/norsa-components/</code>. After that, a tag name is all it takes — no installs, no import graph. These previews are the real components, running on this page:
             </p>
         </div>
 
         <div class="mt-10 grid gap-5 md:grid-cols-3">
-            <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-                <div class="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">Buttons &amp; badges</div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
+                <div class="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-zinc-400">Buttons &amp; badges</div>
                 <div class="mt-4 flex flex-wrap items-center gap-2">
                     <Button>Default</Button>
                     <Button variant="secondary">Secondary</Button>
@@ -321,11 +321,11 @@ Standalone production server: my-app <span class="text-slate-400">(~28 MB)</span
                 </div>
             </div>
 
-            <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-                <div class="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">Forms that work</div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
+                <div class="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-zinc-400">Forms that work</div>
                 <div class="mt-4 space-y-4">
                     <Input name="displayName" placeholder="Display name" />
-                    <label class="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-300">
+                    <label class="flex items-center gap-3 text-sm text-slate-700 dark:text-zinc-300">
                         <Switch checked="true" /> Email notifications
                     </label>
                     <Button type="button">Save changes</Button>
@@ -338,26 +338,26 @@ Standalone production server: my-app <span class="text-slate-400">(~28 MB)</span
                     <CardDescription>Header, content, and footer pieces that nest.</CardDescription>
                 </CardHeader>
                 <div class="flex items-center justify-between">
-                    <span class="text-sm text-slate-600 dark:text-slate-400">Ships with every project</span>
+                    <span class="text-sm text-slate-600 dark:text-zinc-400">Ships with every project</span>
                     <Badge variant="success">55 files</Badge>
                 </div>
             </Card>
         </div>
 
         <div class="mt-8">
-            <Button href="/components" variant="outline">Browse all 57 components →</Button>
+            <Button href="/components" variant="outline">Browse all 59 components →</Button>
         </div>
     </section>
 
-    <section class="border-y border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-900/40">
+    <section class="border-y border-slate-200 bg-slate-50/70 dark:border-zinc-800 dark:bg-zinc-900/40">
         <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 lg:grid-cols-2">
             <div class="norsa-reveal">
                 <Badge variant="secondary">Standalone server</Badge>
                 <h2 class="mt-4 text-3xl font-bold tracking-tight md:text-4xl">One binary runs the whole app.</h2>
-                <p class="mt-4 leading-7 text-slate-600 dark:text-slate-400">
+                <p class="mt-4 leading-7 text-slate-600 dark:text-zinc-400">
                     <code class="font-mono text-sm">ns build --binary</code> writes a single self-contained production server (~28 MB) — pages, components, and database access bundled in, with no runtime dependencies.
                 </p>
-                <ul class="mt-6 space-y-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
+                <ul class="mt-6 space-y-3 text-sm leading-6 text-slate-600 dark:text-zinc-400">
                     <li><strong class="text-slate-900 dark:text-white">Dynamic routes work.</strong> <code class="font-mono text-xs">[slug]</code> pages, form actions, auth, and browser <code class="font-mono text-xs">query()</code> all run — it is a server, not just static files. Dynamic route support is checked on a dynamic site.</li>
                     <li><strong class="text-slate-900 dark:text-white">Fast out of the box.</strong> Gzipped variants are precomputed at startup and anonymous documents are cached server-side, so repeat requests are plain memory writes.</li>
                     <li><strong class="text-slate-900 dark:text-white">Copy and run anywhere.</strong> Drop the binary next to your <code class="font-mono text-xs">.env</code> on any Linux, macOS, or Windows host — no Zig, npm, or Python installed.</li>
@@ -367,8 +367,8 @@ Standalone production server: my-app <span class="text-slate-400">(~28 MB)</span
                 </div>
             </div>
 
-            <div class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 shadow-2xl shadow-slate-300/40 dark:border-slate-800 dark:shadow-slate-950/60 norsa-reveal">
-                <div class="flex items-center gap-2 border-b border-slate-800 px-4 py-3">
+            <div class="overflow-hidden rounded-2xl border border-slate-200 bg-zinc-950 shadow-2xl shadow-slate-300/40 dark:border-zinc-800 dark:shadow-zinc-950/60 norsa-reveal">
+                <div class="flex items-center gap-2 border-b border-zinc-800 px-4 py-3">
                     <span class="h-3 w-3 rounded-full bg-red-400"></span>
                     <span class="h-3 w-3 rounded-full bg-amber-400"></span>
                     <span class="h-3 w-3 rounded-full bg-emerald-400"></span>
@@ -377,9 +377,9 @@ Standalone production server: my-app <span class="text-slate-400">(~28 MB)</span
                 <pre class="overflow-x-auto px-6 py-6 font-mono text-sm leading-7 text-slate-200"><code><span class="text-emerald-400">$</span> ns build --binary
 Built 77 routes into dist/
 Standalone production server: my-app <span class="text-slate-400">(~28 MB)</span>
-<span class="text-emerald-400">$</span> ./my-app --port 8080
-<span class="text-slate-400">→</span> http://127.0.0.1:8080
-<span class="text-emerald-400">$</span> curl -sI -H "Accept-Encoding: gzip" localhost:8080/
+<span class="text-emerald-400">$</span> ./my-app --port 6677
+<span class="text-slate-400">→</span> http://127.0.0.1:6677
+<span class="text-emerald-400">$</span> curl -sI -H "Accept-Encoding: gzip" localhost:6677/
 <span class="text-slate-400">content-encoding: gzip</span>
 <span class="text-slate-400">content-length: 2207</span></code></pre>
             </div>
@@ -387,7 +387,7 @@ Standalone production server: my-app <span class="text-slate-400">(~28 MB)</span
     </section>
 
     <section class="mx-auto max-w-6xl px-6 py-12">
-        <div class="relative overflow-hidden rounded-3xl bg-slate-900 px-8 py-14 text-center text-white dark:bg-slate-900">
+        <div class="relative overflow-hidden rounded-3xl bg-slate-900 px-8 py-14 text-center text-white dark:bg-zinc-900">
             <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/20 to-sky-500/20"></div>
             <div class="relative">
                 <h2 class="text-3xl font-bold tracking-tight md:text-4xl">Your next app is one install away.</h2>

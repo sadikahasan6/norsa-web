@@ -17,12 +17,12 @@
       &lt;/DrawerHeader&gt;
       &lt;div class=&quot;mt-4&quot;&gt;&lt;Input placeholder=&quot;Display name&quot; /&gt;&lt;/div&gt;
       &lt;DrawerFooter&gt;
-        &lt;DrawerClose class=&quot;inline-flex h-9 items-center justify-center rounded-md border border-slate-200 bg-white px-4 text-sm font-medium shadow-xs transition-colors hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-950 dark:hover:bg-slate-900&quot;&gt;Cancel&lt;/DrawerClose&gt;
-        &lt;DrawerClose class=&quot;inline-flex h-9 items-center justify-center rounded-md bg-slate-900 px-4 text-sm font-medium text-slate-50 transition-colors hover:bg-slate-800 dark:bg-slate-50 dark:text-slate-900 dark:hover:bg-slate-200&quot;&gt;Save changes&lt;/DrawerClose&gt;
+        &lt;DrawerClose class=&quot;inline-flex h-9 items-center justify-center rounded-md border border-slate-200 bg-white px-4 text-sm font-medium shadow-xs transition-colors hover:bg-slate-50 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:bg-zinc-900&quot;&gt;Cancel&lt;/DrawerClose&gt;
+        &lt;DrawerClose class=&quot;inline-flex h-9 items-center justify-center rounded-md bg-slate-900 px-4 text-sm font-medium text-slate-50 transition-colors hover:bg-slate-800 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200&quot;&gt;Save changes&lt;/DrawerClose&gt;
       &lt;/DrawerFooter&gt;
     &lt;/DrawerContent&gt;
   &lt;/Drawer&gt;
-  &lt;p class=&quot;text-xs text-slate-500 dark:text-slate-400&quot;&gt;Slides up from the bottom edge.&lt;/p&gt;
+  &lt;p class=&quot;text-xs text-slate-500 dark:text-zinc-400&quot;&gt;Slides up from the bottom edge.&lt;/p&gt;
 &lt;/div&gt;">
 <div class="flex flex-col items-center gap-3 py-6">
   <Drawer>
@@ -34,22 +34,22 @@
       </DrawerHeader>
       <div class="mt-4"><Input placeholder="Display name" /></div>
       <DrawerFooter>
-        <DrawerClose class="inline-flex h-9 items-center justify-center rounded-md border border-slate-200 bg-white px-4 text-sm font-medium shadow-xs transition-colors hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-950 dark:hover:bg-slate-900">Cancel</DrawerClose>
-        <DrawerClose class="inline-flex h-9 items-center justify-center rounded-md bg-slate-900 px-4 text-sm font-medium text-slate-50 transition-colors hover:bg-slate-800 dark:bg-slate-50 dark:text-slate-900 dark:hover:bg-slate-200">Save changes</DrawerClose>
+        <DrawerClose class="inline-flex h-9 items-center justify-center rounded-md border border-slate-200 bg-white px-4 text-sm font-medium shadow-xs transition-colors hover:bg-slate-50 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:bg-zinc-900">Cancel</DrawerClose>
+        <DrawerClose class="inline-flex h-9 items-center justify-center rounded-md bg-slate-900 px-4 text-sm font-medium text-slate-50 transition-colors hover:bg-slate-800 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200">Save changes</DrawerClose>
       </DrawerFooter>
     </DrawerContent>
   </Drawer>
-  <p class="text-xs text-slate-500 dark:text-slate-400">Slides up from the bottom edge.</p>
+  <p class="text-xs text-slate-500 dark:text-zinc-400">Slides up from the bottom edge.</p>
 </div>
 </ComponentPreview>
 
         <DocsHeading id="installation" title="Installation" />
-        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-400">norsa-components ships with Norsa. Running <code class="font-mono">ns init</code> adds all 57 components to <code class="font-mono">src/lib/norsa-components/</code>; there is no separate registry step.</p>
-        <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">This component lives at <code class="font-mono">src/lib/norsa-components/Drawer.nsn</code>.</p>
+        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-zinc-400">norsa-components ships with Norsa. Running <code class="font-mono">ns init</code> adds all 59 components to <code class="font-mono">src/lib/norsa-components/</code>; there is no separate registry step.</p>
+        <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-zinc-400">This component lives at <code class="font-mono">src/lib/norsa-components/Drawer.nsn</code>.</p>
         <DocsCodeBlock lang="shell" code="ns init" />
 
         <DocsHeading id="usage" title="Usage" />
-        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-400">Use <code class="font-mono">&lt;DrawerTrigger&gt;</code> to open it, and Escape, the overlay or any <code class="font-mono">data-drawer-close</code> element slides it back down. Children render through <code class="font-mono">&lt;slot /&gt;</code>.</p>
+        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-zinc-400">Use <code class="font-mono">&lt;DrawerTrigger&gt;</code> to open it, and Escape, the overlay or any <code class="font-mono">data-drawer-close</code> element slides it back down. Children render through <code class="font-mono">&lt;slot /&gt;</code>.</p>
         <DocsCodeBlock lang="norsa" code="&lt;DrawerTrigger&gt;Open drawer&lt;/DrawerTrigger&gt;
 
 &lt;Drawer&gt;
@@ -62,7 +62,7 @@
         
         <DocsHeading id="api" title="API Reference" />
 <DocsApiTable>
-<tr><td class="px-4 py-3 font-mono text-emerald-700 dark:text-emerald-300">open</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">boolean</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">"false"</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">Whether the drawer is visible.</td></tr>
+<tr><td class="px-4 py-3 font-mono text-emerald-700 dark:text-emerald-300">open</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-zinc-400">boolean</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-zinc-400">"false"</td><td class="px-4 py-3 text-slate-600 dark:text-zinc-400">Whether the drawer is visible.</td></tr>
 </DocsApiTable>
 
         <DocsPager prevHref="/components/dialog" prevLabel="Dialog" nextHref="/components/dropdown-menu" nextLabel="DropdownMenu" />

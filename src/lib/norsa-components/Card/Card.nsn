@@ -1,6 +1,6 @@
 <norsa:script>
 	const baseline =
-			"rounded-xl border border-slate-200 bg-white text-slate-900 shadow-xs dark:border-slate-800 dark:bg-slate-950 dark:text-slate-50";
+			"rounded-xl border border-slate-200 bg-white text-slate-900 shadow-xs dark:border-zinc-800/80 dark:bg-zinc-900/60 dark:text-zinc-50";
 
 	type title = default("");
 	type description = default("");
@@ -12,7 +12,7 @@
 	<div class="flex flex-col gap-1.5 p-6">
 		<h3 class="text-lg font-semibold leading-none tracking-tight">{title}</h3>
 		{#if description}
-		<p class="text-sm text-slate-500 dark:text-slate-400">{description}</p>
+		<p class="text-sm text-slate-500 dark:text-zinc-400">{description}</p>
 		{/if}
 	</div>
 	{/if}
@@ -20,6 +20,6 @@
 		<slot />
 	</div>
 	{#if footer}
-	<div class="flex items-center border-t border-slate-200 p-6 dark:border-slate-800">{footer}</div>
+	<div class="flex items-center border-t border-slate-200 p-6 dark:border-zinc-800">{footer}</div>
 	{/if}
 </div>

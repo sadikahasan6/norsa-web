@@ -12,19 +12,19 @@
 </ComponentPreview>
 
         <DocsHeading id="installation" title="Installation" />
-        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-400">norsa-components ships with Norsa. Running <code class="font-mono">ns init</code> adds all 57 components to <code class="font-mono">src/lib/norsa-components/</code>; there is no separate registry step.</p>
-        <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">This component lives at <code class="font-mono">src/lib/norsa-components/Spinner.nsn</code>.</p>
+        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-zinc-400">norsa-components ships with Norsa. Running <code class="font-mono">ns init</code> adds all 59 components to <code class="font-mono">src/lib/norsa-components/</code>; there is no separate registry step.</p>
+        <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-zinc-400">This component lives at <code class="font-mono">src/lib/norsa-components/Spinner.nsn</code>.</p>
         <DocsCodeBlock lang="shell" code="ns init" />
 
         <DocsHeading id="usage" title="Usage" />
-        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-400">Norsa discovers <code class="font-mono">Spinner.nsn</code> under <code class="font-mono">src/lib/norsa-components/</code>; children render through the component's <code class="font-mono">&lt;slot /&gt;</code>.</p>
+        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-zinc-400">Norsa discovers <code class="font-mono">Spinner.nsn</code> under <code class="font-mono">src/lib/norsa-components/</code>; children render through the component's <code class="font-mono">&lt;slot /&gt;</code>.</p>
         <DocsCodeBlock lang="norsa" code="&lt;Spinner /&gt;" />
 
         
         
         <DocsHeading id="api" title="API Reference" />
 <DocsApiTable>
-<tr><td class="px-4 py-3 text-slate-600 dark:text-slate-400" colspan="4">This component accepts children through <code class="font-mono">&lt;slot /&gt;</code> and has no props.</td></tr>
+<tr><td class="px-4 py-3 text-slate-600 dark:text-zinc-400" colspan="4">This component accepts children through <code class="font-mono">&lt;slot /&gt;</code> and has no props.</td></tr>
 </DocsApiTable>
 
         <DocsPager prevHref="/components/sonner" prevLabel="Sonner" nextHref="/components/switch" nextLabel="Switch" />

@@ -1,6 +1,6 @@
 <norsa:head>
     <meta name="description" content="Norsa — a lightweight, file-based web framework for Zig. Native speed, norsa-components, and zero runtime dependencies." />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="theme-color" content="#09090b" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Norsa" />
     <meta property="og:title" content="Norsa — native-speed web framework for Zig" />
@@ -167,7 +167,7 @@
     // script re-evaluates with fresh state, and a class binding re-syncs on
     // mount where a conditional block from the old scope would linger.
     fn overlayClass() {
-        return searchOpen ? "fixed inset-0 z-[90] bg-slate-950/50 backdrop-blur-sm" : "hidden";
+        return searchOpen ? "fixed inset-0 z-[90] bg-zinc-950/60 backdrop-blur-sm" : "hidden";
     }
 
     fn onSearchInput(event) {
@@ -189,8 +189,8 @@
     }
 
     fn hitClass(result) {
-        const base = "block rounded-xl px-3 py-2.5 hover:bg-slate-100 dark:hover:bg-slate-900";
-        return result === searchHits[searchSelected] ? base + " bg-slate-100 dark:bg-slate-900" : base;
+        const base = "block rounded-xl px-3 py-2.5 hover:bg-slate-100 dark:hover:bg-zinc-900";
+        return result === searchHits[searchSelected] ? base + " bg-slate-100 dark:bg-zinc-900" : base;
     }
 
     fn hidePageLoader() {
@@ -319,10 +319,10 @@
     });
 </norsa:script>
 
-<div class="min-h-screen bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-    <div class="pointer-events-none fixed inset-x-0 top-0 h-64 bg-gradient-to-b from-emerald-50 to-white opacity-70 dark:from-emerald-950/30 dark:to-slate-950"></div>
+<div class="min-h-screen bg-white text-slate-900 dark:bg-zinc-950 dark:text-zinc-100">
+    <div class="pointer-events-none fixed inset-x-0 top-0 h-64 bg-gradient-to-b from-emerald-50 to-white opacity-70 dark:from-emerald-500/10 dark:to-zinc-950"></div>
 
-    <header class="sticky top-0 z-50 border-b border-slate-200 bg-white backdrop-blur dark:border-slate-800 dark:bg-slate-950">
+    <header class="sticky top-0 z-50 border-b border-slate-200 bg-white backdrop-blur dark:border-zinc-800/80 dark:bg-zinc-950/80">
         <div class="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 lg:gap-6 lg:px-6">
             <a href="/" class="flex items-center gap-2.5">
                 <img src="/favicon.svg" alt="Norsa" class="h-8 w-8" />
@@ -330,7 +330,7 @@
                 <Badge variant="success">v{norsa.version}</Badge>
             </a>
 
-            <nav class="ml-auto hidden items-center gap-1 text-sm text-slate-600 md:flex dark:text-slate-400">
+            <nav class="ml-auto hidden items-center gap-1 text-sm text-slate-600 md:flex dark:text-zinc-400">
                 <a urlMatch('/tutorials'):class=" {navActive}" href="/tutorials" class="rounded-md px-3 py-2 transition-colors hover:text-slate-900 dark:hover:text-white">Tutorials</a>
                 <a urlMatch('/components'):class=" {navActive}" href="/components" class="rounded-md px-3 py-2 transition-colors hover:text-slate-900 dark:hover:text-white">Components</a>
                 <a urlMatch('/playground'):class=" {navActive}" href="/playground" class="rounded-md px-3 py-2 transition-colors hover:text-slate-900 dark:hover:text-white">Playground</a>
@@ -339,19 +339,19 @@
             </nav>
 
             <div class="ml-auto flex items-center gap-2 md:ml-0">
-                <button type="button" onclick={openSearch} aria-label="Search" class="hidden items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 sm:inline-flex dark:border-slate-800 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-white">
+                <button type="button" onclick={openSearch} aria-label="Search" class="hidden items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 sm:inline-flex dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-white">
                     <span aria-hidden="true">⌕</span>
                     <span class="hidden lg:inline">Search</span>
-                    <kbd class="hidden rounded border border-slate-300 px-1 text-[10px] font-medium lg:inline dark:border-slate-700">Ctrl K</kbd>
+                    <kbd class="hidden rounded border border-slate-300 px-1 text-[10px] font-medium lg:inline dark:border-zinc-700">Ctrl K</kbd>
                 </button>
-                <button type="button" onclick={openSearch} aria-label="Search" class="inline-flex size-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 sm:hidden dark:border-slate-800 dark:text-slate-300">⌕</button>
+                <button type="button" onclick={openSearch} aria-label="Search" class="inline-flex size-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 sm:hidden dark:border-zinc-800 dark:text-zinc-300">⌕</button>
                 <Button id="theme-toggle" variant="outline" size="icon" onclick={toggleTheme} aria-label="Switch to dark mode">☾</Button>
-                <a href="https://github.com/sadikahasan6/norsa" class="hidden rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium transition-colors hover:bg-slate-100 sm:inline-flex dark:border-slate-800 dark:hover:bg-slate-900">Source</a>
+                <a href="https://github.com/sadikahasan6/norsa" class="hidden rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium transition-colors hover:bg-slate-100 sm:inline-flex dark:border-zinc-800 dark:hover:bg-zinc-900">Source</a>
                 <Button href="/tutorials" class="whitespace-nowrap">Get started</Button>
             </div>
         </div>
-        <div class="border-t border-slate-200 md:hidden dark:border-slate-800">
-            <nav class="mx-auto flex max-w-6xl flex-wrap gap-x-5 gap-y-1 px-6 py-2 text-xs text-slate-600 dark:text-slate-400">
+        <div class="border-t border-slate-200 md:hidden dark:border-zinc-800">
+            <nav class="mx-auto flex max-w-6xl flex-wrap gap-x-5 gap-y-1 px-6 py-2 text-xs text-slate-600 dark:text-zinc-400">
                 <a urlMatch('/tutorials'):class=" {navActive}" href="/tutorials" class="py-1">Tutorials</a>
                 <a urlMatch('/components'):class=" {navActive}" href="/components" class="py-1">Components</a>
                 <a urlMatch('/playground'):class=" {navActive}" href="/playground" class="py-1">Playground</a>
@@ -362,16 +362,16 @@
     </header>
 
     <div id="site-search-overlay" class={overlayClass()} onclick={closeSearch}>
-        <div role="dialog" aria-modal="true" aria-label="Site search" class="mx-auto mt-20 w-[min(92vw,36rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-950" onclick={stopSearchPanel}>
-            <div class="flex items-center gap-3 border-b border-slate-200 px-4 dark:border-slate-800">
+        <div role="dialog" aria-modal="true" aria-label="Site search" class="mx-auto mt-20 w-[min(92vw,36rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-zinc-800/80 dark:bg-zinc-900/95" onclick={stopSearchPanel}>
+            <div class="flex items-center gap-3 border-b border-slate-200 px-4 dark:border-zinc-800">
                 <span aria-hidden="true" class="text-slate-400">⌕</span>
                 <input id="site-search-input" type="text" value={searchQuery} oninput={onSearchInput} placeholder="Search docs, components, tutorials…" autocomplete="off" class="w-full bg-transparent py-3.5 text-sm outline-none placeholder:text-slate-400" />
-                <kbd class="rounded border border-slate-300 px-1 text-[10px] font-medium text-slate-400 dark:border-slate-700">esc</kbd>
+                <kbd class="rounded border border-slate-300 px-1 text-[10px] font-medium text-slate-400 dark:border-zinc-700">esc</kbd>
             </div>
             <div class="max-h-[50vh] overflow-y-auto p-2">
                 {#if searchQuery}
                     {#if searchHits.length === 0}
-                    <p class="px-3 py-6 text-center text-sm text-slate-500 dark:text-slate-400">No results for “{searchQuery}”.</p>
+                    <p class="px-3 py-6 text-center text-sm text-slate-500 dark:text-zinc-400">No results for “{searchQuery}”.</p>
                     {:else}
                     <ul>
                         {#each searchHits as result}
@@ -381,17 +381,17 @@
                                     <span class="truncate text-sm font-medium">{result.t}</span>
                                     <span class="shrink-0 text-[11px] font-medium tracking-wide text-emerald-700 uppercase dark:text-emerald-400">{result.s}</span>
                                 </span>
-                                <span class="mt-0.5 block truncate text-xs text-slate-500 dark:text-slate-400">{result.d}</span>
+                                <span class="mt-0.5 block truncate text-xs text-slate-500 dark:text-zinc-400">{result.d}</span>
                             </a>
                         </li>
                         {/each}
                     </ul>
                     {/if}
                 {:else}
-                    <p class="px-3 py-6 text-center text-sm text-slate-500 dark:text-slate-400">Search the docs, components and tutorials.</p>
+                    <p class="px-3 py-6 text-center text-sm text-slate-500 dark:text-zinc-400">Search the docs, components and tutorials.</p>
                 {/if}
             </div>
-            <div class="flex gap-4 border-t border-slate-200 px-4 py-2.5 text-[11px] text-slate-400 dark:border-slate-800">
+            <div class="flex gap-4 border-t border-slate-200 px-4 py-2.5 text-[11px] text-slate-400 dark:border-zinc-800">
                 <span>↑↓ navigate</span>
                 <span>↵ open</span>
                 <span>esc close</span>
@@ -400,15 +400,15 @@
     </div>
 
     <div id="page-loader" class="pointer-events-none fixed right-4 top-4 z-[100] hidden">
-        <div class="size-5 animate-spin rounded-full border-2 border-slate-300 border-t-emerald-500 dark:border-slate-700 dark:border-t-emerald-400"></div>
+        <div class="size-5 animate-spin rounded-full border-2 border-slate-300 border-t-emerald-500 dark:border-zinc-700 dark:border-t-emerald-400"></div>
     </div>
 
     <main class="relative">
         <slot />
     </main>
 
-    <footer class="mt-24 border-t border-slate-200 py-10 dark:border-slate-800">
-        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-sm text-slate-500 md:flex-row dark:text-slate-400">
+    <footer class="mt-24 border-t border-slate-200 py-10 dark:border-zinc-800">
+        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-sm text-slate-500 md:flex-row dark:text-zinc-400">
             <div class="flex items-center gap-2">
                 <img src="/favicon.svg" alt="" class="h-5 w-5" />
                 <span>Built with Norsa and Zig. No runtime, no hydration tax.</span>

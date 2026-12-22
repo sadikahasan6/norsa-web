@@ -4,34 +4,54 @@
 
 <Badge variant="secondary">Tooling</Badge>
 <h1 class="mt-4 text-4xl font-bold tracking-tight">Admin scaffolding</h1>
-<p class="mt-4 text-lg leading-7 text-slate-600 dark:text-slate-400">
+<p class="mt-4 text-lg leading-7 text-slate-600 dark:text-zinc-400">
     <code class="font-mono">ns init admin</code> reads the project database and writes CRUD pages for every user table under <code class="font-mono">src/pages/+admin/</code> - an overview, a searchable list, and an edit/create page - built with norsa-components.
 </p>
 
 <h2 class="mt-10 text-2xl font-semibold tracking-tight">Generate</h2>
-<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-slate-800 dark:bg-slate-900"><code>ns init db        # a database must be configured
+<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-zinc-800 dark:bg-zinc-900"><code>ns init db        # a database must be configured
 ns init admin
 ns dev             # then open /admin</code></pre>
-<p class="mt-4 leading-7 text-slate-600 dark:text-slate-400">
+<p class="mt-4 leading-7 text-slate-600 dark:text-zinc-400">
     For each table (skipping <code class="font-mono">norsa_*</code> and engine internals) it writes:
 </p>
-<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-slate-800 dark:bg-slate-900"><code>src/pages/+admin/page.nsn              overview of every table
+<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-zinc-800 dark:bg-zinc-900"><code>src/pages/+admin/page.nsn              overview of every table
 src/pages/+admin/&lt;table&gt;/page.nsn      list: search, pagination, delete
 src/pages/+admin/&lt;table&gt;/[slug]/page.nsn
                                       edit one row, or create with /new</code></pre>
-<p class="mt-4 leading-7 text-slate-600 dark:text-slate-400">
-    The <code class="font-mono">+admin</code> folder needs a signed-in session, so run <code class="font-mono">ns init auth</code> too (or put the pages behind your own guard).
+<p class="mt-4 leading-7 text-slate-600 dark:text-zinc-400">
+    The <code class="font-mono">+admin</code> folder needs a signed-in session, so run <code class="font-mono">ns init auth</code> too. The generated admin pages also check the <code class="font-mono">admin</code> or <code class="font-mono">admin.*</code> permission (or <code class="font-mono">*</code>), so create an admin role and grant it to your account:
+</p>
+<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-zinc-800 dark:bg-zinc-900"><code>ns role add admin admin.*
+ns role grant your-username admin</code></pre>
+<p class="mt-4 leading-7 text-slate-600 dark:text-zinc-400">
+    A signed-in user without that permission sees an "Admin permission required" message. The SQL statements that appear only in <code class="font-mono">+admin</code> pages are also refused by <code class="font-mono">POST /_norsa/query</code> with 403, so hiding the page is not the only barrier.
 </p>
 
+<h2 class="mt-10 text-2xl font-semibold tracking-tight">Auth management</h2>
+<p class="mt-4 leading-7 text-slate-600 dark:text-zinc-400">
+    Because <code class="font-mono">ns init admin</code> skips <code class="font-mono">norsa_*</code> tables, it writes dedicated pages for the auth tables under <code class="font-mono">src/pages/+admin/auth/</code>. The folder is separate so a project table named <code class="font-mono">users</code> or <code class="font-mono">roles</code> keeps its own CRUD pages.
+</p>
+<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-zinc-800 dark:bg-zinc-900"><code>src/pages/+admin/auth/users/          list, edit name/username/verified, roles, delete, revoke sessions
+src/pages/+admin/auth/roles/          list, create/edit, add/remove permissions, delete
+src/pages/+admin/auth/sessions/       active sessions per user, revoke all for a user
+src/pages/+admin/auth/audit/          read-only search and paging over security events</code></pre>
+<ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-600 dark:text-zinc-400">
+    <li>Password hashes and session tokens are never selected or shown. New accounts sign up at <code class="font-mono">/auth</code>.</li>
+    <li>The audit log page is read-only: the trail is append-only.</li>
+    <li>All <code class="font-mono">+admin</code> pages require <code class="font-mono">admin</code> or <code class="font-mono">admin.*</code>; edit the files freely if you want another permission name.</li>
+</ul>
+
 <h2 class="mt-10 text-2xl font-semibold tracking-tight">Nothing is magic</h2>
-<ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-600 dark:text-slate-400">
+<ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-600 dark:text-zinc-400">
     <li>The pages are ordinary <code class="font-mono">.nsn</code> files: edit them, rename them, or delete the ones you do not want.</li>
     <li>Writes go through <code class="font-mono">query(sql, params)</code> with the SQL written literally in the page, so the statement allowlist accepts it and values travel as parameters.</li>
     <li>Re-running <code class="font-mono">ns init admin</code> overwrites the generated pages - customize after generating, or regenerate into a clean tree.</li>
     <li>Generated forms are generic: business rules (approvals, stock, permissions) still belong in your own code.</li>
+    <li>The generated admin shell includes a dark mode toggle and a mobile hamburger menu for navigation; edit or remove either in the generated files.</li>
 </ul>
 
-<div class="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-6 text-sm dark:border-slate-800">
-    <a href="/docs/testing" class="font-medium text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">← Testing</a>
+<div class="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-6 text-sm dark:border-zinc-800">
+    <a href="/docs/testing" class="font-medium text-slate-600 transition-colors hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white">← Testing</a>
     <a href="/docs/production" class="font-medium text-emerald-700 underline-offset-4 hover:underline dark:text-emerald-400">Production →</a>
 </div>

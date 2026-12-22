@@ -32,10 +32,10 @@
 	});
 </norsa:script>
 
-<span data-avatar class="{baseline} items-center justify-center bg-slate-100 text-sm font-medium text-slate-900 dark:bg-slate-800 dark:text-slate-50">
+<span data-avatar class="{baseline} items-center justify-center bg-slate-100 text-sm font-medium text-slate-900 dark:bg-zinc-800 dark:text-zinc-50">
 	{#if src}
 	<img src="{src}" alt="{alt}" class="aspect-square size-full" />
-	<span data-avatar-fallback style="display:none" class="absolute inset-0 flex items-center justify-center bg-slate-100 text-sm font-medium text-slate-900 dark:bg-slate-800 dark:text-slate-50">{fallback}</span>
+	<span data-avatar-fallback style="display:none" class="absolute inset-0 flex items-center justify-center bg-slate-100 text-sm font-medium text-slate-900 dark:bg-zinc-800 dark:text-zinc-50">{fallback}</span>
 	{:else}
 	<span>{fallback}</span>
 	{/if}

@@ -1,5 +1,5 @@
 <norsa:script>
-	type className = default("text-sm text-slate-500 dark:text-slate-400");
+	type className = default("text-sm text-slate-500 dark:text-zinc-400");
 </norsa:script>
 
 <p data-sheet-description class="{className}">

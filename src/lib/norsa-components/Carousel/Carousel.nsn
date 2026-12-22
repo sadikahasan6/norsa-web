@@ -99,7 +99,7 @@ const baseline = "relative w-full";
 					dot.type = "button";
 					dot.setAttribute("aria-label", `Go to slide ${d + 1}`);
 					dot.className =
-						"size-1.5 rounded-full bg-slate-300 transition-colors hover:bg-slate-400 dark:bg-slate-700 dark:hover:bg-slate-600";
+						"size-1.5 rounded-full bg-slate-300 transition-colors hover:bg-slate-400 dark:bg-zinc-700 dark:hover:bg-zinc-600";
 					dot.addEventListener("click", () => {
 						goTo(d);
 						startTimer();
@@ -114,9 +114,9 @@ const baseline = "relative w-full";
 				for (let d = 0; d < buttons.length; d += 1) {
 					const on = d === active;
 					buttons[d].classList.toggle("bg-slate-900", on);
-					buttons[d].classList.toggle("dark:bg-slate-50", on);
+					buttons[d].classList.toggle("dark:bg-zinc-50", on);
 					buttons[d].classList.toggle("bg-slate-300", !on);
-					buttons[d].classList.toggle("dark:bg-slate-700", !on);
+					buttons[d].classList.toggle("dark:bg-zinc-700", !on);
 					buttons[d].setAttribute("aria-current", on ? "true" : "false");
 				}
 				const atStart = active <= 0;
@@ -162,13 +162,13 @@ const baseline = "relative w-full";
 		<slot />
 	</div>
 	<div data-carousel-controls class="mt-3 flex items-center justify-between gap-3">
-		<button type="button" data-carousel-prev aria-label="Previous slide" class="inline-flex size-9 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 shadow-xs transition-colors hover:bg-slate-100 disabled:pointer-events-none disabled:opacity-40 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">
+		<button type="button" data-carousel-prev aria-label="Previous slide" class="inline-flex size-9 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 shadow-xs transition-colors hover:bg-slate-100 disabled:pointer-events-none disabled:opacity-40 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800">
 			<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 				<path d="M15 6l-6 6l6 6"></path>
 			</svg>
 		</button>
 		<div data-carousel-dots class="flex items-center gap-1.5"></div>
-		<button type="button" data-carousel-next aria-label="Next slide" class="inline-flex size-9 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 shadow-xs transition-colors hover:bg-slate-100 disabled:pointer-events-none disabled:opacity-40 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">
+		<button type="button" data-carousel-next aria-label="Next slide" class="inline-flex size-9 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 shadow-xs transition-colors hover:bg-slate-100 disabled:pointer-events-none disabled:opacity-40 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800">
 			<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 				<path d="M9 6l6 6l-6 6"></path>
 			</svg>

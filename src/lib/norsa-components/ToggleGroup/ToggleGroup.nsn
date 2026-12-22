@@ -23,7 +23,7 @@
 			}
 			if (items.length === 0) continue;
 
-			const active = ["bg-slate-100", "text-slate-900", "dark:bg-slate-800", "dark:text-slate-50"];
+			const active = ["bg-slate-100", "text-slate-900", "dark:bg-zinc-800", "dark:text-zinc-50"];
 
 			const paint = (item, on) => {
 				for (let a = 0; a < active.length; a += 1) item.classList.toggle(active[a], on);

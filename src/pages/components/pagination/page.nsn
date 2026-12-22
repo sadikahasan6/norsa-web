@@ -54,12 +54,12 @@
 </ComponentPreview>
 
         <DocsHeading id="installation" title="Installation" />
-        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-400">norsa-components ships with Norsa. Running <code class="font-mono">ns init</code> adds all 57 components to <code class="font-mono">src/lib/norsa-components/</code>; there is no separate registry step.</p>
-        <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">This component lives at <code class="font-mono">src/lib/norsa-components/Pagination/</code>.</p>
+        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-zinc-400">norsa-components ships with Norsa. Running <code class="font-mono">ns init</code> adds all 59 components to <code class="font-mono">src/lib/norsa-components/</code>; there is no separate registry step.</p>
+        <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-zinc-400">This component lives at <code class="font-mono">src/lib/norsa-components/Pagination/</code>.</p>
         <DocsCodeBlock lang="shell" code="ns init" />
 
         <DocsHeading id="usage" title="Usage" />
-        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-400">Compose <code class="font-mono">Pagination</code> with <code class="font-mono">PaginationContent</code>, <code class="font-mono">PaginationItem</code>, <code class="font-mono">PaginationLink</code>, <code class="font-mono">PaginationPrevious</code>, <code class="font-mono">PaginationNext</code> and <code class="font-mono">PaginationEllipsis</code>. Pass <code class="font-mono">isActive</code> to the current page.</p>
+        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-zinc-400">Compose <code class="font-mono">Pagination</code> with <code class="font-mono">PaginationContent</code>, <code class="font-mono">PaginationItem</code>, <code class="font-mono">PaginationLink</code>, <code class="font-mono">PaginationPrevious</code>, <code class="font-mono">PaginationNext</code> and <code class="font-mono">PaginationEllipsis</code>. Pass <code class="font-mono">isActive</code> to the current page.</p>
         <DocsCodeBlock lang="norsa" code="&lt;Pagination&gt;
   &lt;PaginationContent&gt;
     &lt;PaginationItem&gt;
@@ -79,8 +79,8 @@
 
         <DocsHeading id="api" title="API Reference" />
 <DocsApiTable>
-<tr><td class="px-4 py-3 font-mono text-emerald-700 dark:text-emerald-300">PaginationLink</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">isActive</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">boolean</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">Marks the current page.</td></tr>
-<tr><td class="px-4 py-3 font-mono text-emerald-700 dark:text-emerald-300">PaginationPrevious / PaginationNext</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">text</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">string</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">Label text (default Previous / Next).</td></tr>
+<tr><td class="px-4 py-3 font-mono text-emerald-700 dark:text-emerald-300">PaginationLink</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-zinc-400">isActive</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-zinc-400">boolean</td><td class="px-4 py-3 text-slate-600 dark:text-zinc-400">Marks the current page.</td></tr>
+<tr><td class="px-4 py-3 font-mono text-emerald-700 dark:text-emerald-300">PaginationPrevious / PaginationNext</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-zinc-400">text</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-zinc-400">string</td><td class="px-4 py-3 text-slate-600 dark:text-zinc-400">Label text (default Previous / Next).</td></tr>
 </DocsApiTable>
 
         <DocsPager prevHref="/components/navigation-menu" prevLabel="NavigationMenu" nextHref="/components/popover" nextLabel="Popover" />

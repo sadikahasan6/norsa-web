@@ -16,13 +16,13 @@
 
 <section class="mx-auto max-w-3xl pt-6 pb-16">
     <h1 class="mt-4 text-4xl font-bold tracking-tight">Forms and actions</h1>
-    <p class="mt-3 text-slate-600 dark:text-slate-400">About 10 minutes. You need the counter from <a href="/tutorials/counter" class="font-medium text-emerald-700 underline-offset-4 hover:underline dark:text-emerald-400">State and events</a>. No database needed yet.</p>
+    <p class="mt-3 text-slate-600 dark:text-zinc-400">About 10 minutes. You need the counter from <a href="/tutorials/counter" class="font-medium text-emerald-700 underline-offset-4 hover:underline dark:text-emerald-400">State and events</a>. No database needed yet.</p>
 
     <h2 class="mt-10 text-2xl font-semibold tracking-tight">1. Post to a named action</h2>
-    <p class="mt-3 leading-7 text-slate-600 dark:text-slate-400">
+    <p class="mt-3 leading-7 text-slate-600 dark:text-zinc-400">
         A form whose <code class="font-mono">action</code> starts with <code class="font-mono">?/</code> names a handler instead of a page. Make <code class="font-mono">src/pages/feedback/page.nsn</code>:
     </p>
-    <pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-slate-800 dark:bg-slate-900"><code>&lt;norsa:script&gt;
+    <pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-zinc-800 dark:bg-zinc-900"><code>&lt;norsa:script&gt;
     let savedName = "";
 
     fn save() &#123;
@@ -47,18 +47,18 @@
 &#123;/if&#125;</code></pre>
 
     <h2 class="mt-10 text-2xl font-semibold tracking-tight">2. How a submit flows</h2>
-    <p class="mt-3 leading-7 text-slate-600 dark:text-slate-400">
+    <p class="mt-3 leading-7 text-slate-600 dark:text-zinc-400">
         Submitting posts to <code class="font-mono">/feedback?/save</code>. The server renders the same page again, and while it renders, <code class="font-mono">save()</code> runs with the submitted fields available from <code class="font-mono">formData()</code>. The page that comes back already shows the thanks line — no separate API endpoint, and it works with JavaScript disabled too.
     </p>
-    <p class="mt-3 leading-7 text-slate-600 dark:text-slate-400">
+    <p class="mt-3 leading-7 text-slate-600 dark:text-zinc-400">
         The guard matters: on a plain visit there are no fields, so <code class="font-mono">formData()</code> is empty and the handler returns without touching state. Without it, every normal page view would run your action a second time.
     </p>
 
     <h2 class="mt-10 text-2xl font-semibold tracking-tight">3. Read more than text</h2>
-    <p class="mt-3 leading-7 text-slate-600 dark:text-slate-400">
+    <p class="mt-3 leading-7 text-slate-600 dark:text-zinc-400">
         Every named field arrives on the same object. Add a checkbox and read it the way the generated todo page in the next tutorial does — as the string <code class="font-mono">"on"</code>:
     </p>
-    <pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-slate-800 dark:bg-slate-900"><code>&lt;label&gt;
+    <pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-zinc-800 dark:bg-zinc-900"><code>&lt;label&gt;
     &lt;input type="checkbox" name="done" /&gt; Done
 &lt;/label&gt;
 
@@ -72,7 +72,7 @@
 
 <div class="mt-10 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5 dark:border-emerald-900 dark:bg-emerald-950/30">
         <div class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">Try it live — on this page</div>
-        <p class="mt-3 text-sm leading-6 text-slate-700 dark:text-slate-300">The same feedback form, live. On a real page this posts to <code class="font-mono">?/save</code> and the server re-renders it; here the submit is intercepted and runs in your browser instead:</p>
+        <p class="mt-3 text-sm leading-6 text-slate-700 dark:text-zinc-300">The same feedback form, live. On a real page this posts to <code class="font-mono">?/save</code> and the server re-renders it; here the submit is intercepted and runs in your browser instead:</p>
         <form onsubmit={demoSave} class="mt-4 flex flex-wrap items-center gap-2">
             <Input name="name" placeholder="Your name" />
             <Button type="submit">Say thanks</Button>

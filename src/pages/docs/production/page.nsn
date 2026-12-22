@@ -4,115 +4,115 @@
 
 <Badge variant="secondary">Deployment</Badge>
 <h1 class="mt-4 text-4xl font-bold tracking-tight">Production</h1>
-<p class="mt-4 text-lg leading-7 text-slate-600 dark:text-slate-400">
+<p class="mt-4 text-lg leading-7 text-slate-600 dark:text-zinc-400">
     Norsa builds a static bundle plus a small server that can resolve dynamic routes. You can deploy either one, or both — and the standalone server needs no Zig toolchain on the host.
 </p>
 
 <h2 class="mt-10 text-2xl font-semibold tracking-tight">Build the bundle</h2>
-<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-slate-800 dark:bg-slate-900"><code>ns build
+<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-zinc-800 dark:bg-zinc-900"><code>ns build
 ns build --no-minify
-ns serve --port 8080</code></pre>
-<p class="mt-4 leading-7 text-slate-600 dark:text-slate-400">
+ns serve --port 6677</code></pre>
+<p class="mt-4 leading-7 text-slate-600 dark:text-zinc-400">
     <code class="font-mono">dist/</code> contains pre-rendered HTML, the compiled stylesheet, copied assets, and a filled <code class="font-mono">404.html</code>. Routes that need request-time data — dynamic slugs, protected pages, form actions, and queries — are resolved by the server.
 </p>
 
 <h2 class="mt-10 text-2xl font-semibold tracking-tight">Class and id mangling</h2>
-<p class="mt-3 leading-7 text-slate-600 dark:text-slate-400">
+<p class="mt-3 leading-7 text-slate-600 dark:text-zinc-400">
     Production builds shorten CSS class and id names to compact codes (<code class="font-mono">n0</code>, <code class="font-mono">n1</code>, …) and rewrite the same names across HTML, CSS, and JavaScript. The result is a smaller bundle with the same behavior.
 </p>
-<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-slate-800 dark:bg-slate-900"><code>ns build            # minify + mangle (default)
+<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-zinc-800 dark:bg-zinc-900"><code>ns build            # minify + mangle (default)
 ns build --no-minify # keep original names/readable output</code></pre>
-<p class="mt-4 leading-7 text-slate-600 dark:text-slate-400">
+<p class="mt-4 leading-7 text-slate-600 dark:text-zinc-400">
     The mapping is written to <code class="font-mono">dist/_norsa-mangle.json</code>. Rewrites are conservative: only names present in the mapping are changed, and JavaScript is rewritten by context (class/id access, selectors, attributes, markup strings) rather than by blind string replacement. Dynamic routes rendered at request time use the same mapping.
 </p>
 
 <h2 class="mt-10 text-2xl font-semibold tracking-tight">Emit a standalone binary</h2>
-<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-slate-800 dark:bg-slate-900"><code>ns build --binary
-./my-app --port 8080
-HOST=0.0.0.0 PORT=8080 ./my-app</code></pre>
-<p class="mt-4 leading-7 text-slate-600 dark:text-slate-400">
+<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-zinc-800 dark:bg-zinc-900"><code>ns build --binary
+./my-app --port 6677
+HOST=0.0.0.0 PORT=6677 ./my-app</code></pre>
+<p class="mt-4 leading-7 text-slate-600 dark:text-zinc-400">
     The server is named after the project's <code class="font-mono">APP_NAME</code> (written by <code class="font-mono">ns init</code>; <code class="font-mono">norsa-server</code> when unset), so the same name follows <code class="font-mono">ns build --binary</code> and <code class="font-mono">ns build --vercel</code>.
 </p>
-<p class="mt-4 leading-7 text-slate-600 dark:text-slate-400">
+<p class="mt-4 leading-7 text-slate-600 dark:text-zinc-400">
     The bytes are compiled into <code class="font-mono">ns</code> when the framework is built, then copied out by the CLI. A project never needs Zig installed to produce or run its own server. The server uses the same production HTTP server as <code class="font-mono">ns serve</code> (the vendored <code class="font-mono">src/httpz</code> event loop and worker pool). It is compiled for the host target; on Linux x86-64 a ReleaseFast build is about 28 MB (the exact size varies with the build). Dynamic routes, protected pages, form actions, and queries are resolved per request, and dynamic route support is checked on a dynamic site.
 </p>
 <div class="mt-5 grid gap-4 sm:grid-cols-2">
-    <div class="rounded-xl border border-slate-200 p-5 text-sm dark:border-slate-800">
+    <div class="rounded-xl border border-slate-200 p-5 text-sm dark:border-zinc-800">
         <div class="font-semibold">Portable</div>
-        <div class="mt-2 leading-6 text-slate-600 dark:text-slate-400">Built for the host target Zig supports, including Windows. Host and port come from flags or environment variables.</div>
+        <div class="mt-2 leading-6 text-slate-600 dark:text-zinc-400">Built for the host target Zig supports, including Windows. Host and port come from flags or environment variables.</div>
     </div>
-    <div class="rounded-xl border border-slate-200 p-5 text-sm dark:border-slate-800">
+    <div class="rounded-xl border border-slate-200 p-5 text-sm dark:border-zinc-800">
         <div class="font-semibold">Self-contained</div>
-        <div class="mt-2 leading-6 text-slate-600 dark:text-slate-400">No npm, Python, or runtime packages. Copy <code class="font-mono">dist/</code>, the binary, and your <code class="font-mono">db/</code> folder if you use SQLite.</div>
+        <div class="mt-2 leading-6 text-slate-600 dark:text-zinc-400">No npm, Python, or runtime packages. Copy <code class="font-mono">dist/</code>, the binary, and your <code class="font-mono">db/</code> folder if you use SQLite.</div>
     </div>
 </div>
 
 <h2 class="mt-10 text-2xl font-semibold tracking-tight">Environment</h2>
-<p class="mt-3 leading-7 text-slate-600 dark:text-slate-400">
+<p class="mt-3 leading-7 text-slate-600 dark:text-zinc-400">
     The standalone server reads the project's <code class="font-mono">.env</code>, the same way <code class="font-mono">ns dev</code> and <code class="font-mono">ns serve</code> do. An exported environment variable wins over the file. Run the binary from the project root so it finds <code class="font-mono">.env</code>, <code class="font-mono">dist/</code>, the SQLite <code class="font-mono">db/</code> folder, and the dynamic route sources.
 </p>
-<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-slate-800 dark:bg-slate-900"><code>PORT=8080
+<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-zinc-800 dark:bg-zinc-900"><code>PORT=6677
 HOST=0.0.0.0
 DB_ENGINE=sqlite
 DB_DATABASE=db/app.db
 QUERY_ALLOW_ANONYMOUS=1</code></pre>
-<p class="mt-4 leading-7 text-slate-600 dark:text-slate-400">
+<p class="mt-4 leading-7 text-slate-600 dark:text-zinc-400">
     A page that calls <code class="font-mono">query(...)</code> from the browser needs <code class="font-mono">QUERY_ALLOW_ANONYMOUS=1</code>; the sample <code class="font-mono">/data</code> page gets the line from <code class="font-mono">ns init db</code>. Without it those requests answer <code class="font-mono">401 sign in required</code>.
 </p>
 
 <h2 class="mt-10 text-2xl font-semibold tracking-tight">Metrics and logs</h2>
-<p class="mt-3 leading-7 text-slate-600 dark:text-slate-400">
+<p class="mt-3 leading-7 text-slate-600 dark:text-zinc-400">
     Off by default (a few atomics, zero cost when disabled). Enable the Prometheus endpoint and optional JSON access logs from <code class="font-mono">.env</code>:
 </p>
-<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-slate-800 dark:bg-slate-900"><code>METRICS=1
+<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-zinc-800 dark:bg-zinc-900"><code>METRICS=1
 METRICS_TOKEN=long-random-secret   # optional: requires Authorization: Bearer …
 LOG_FORMAT=json                   # optional: one JSON line per request</code></pre>
-<p class="mt-4 leading-7 text-slate-600 dark:text-slate-400">
+<p class="mt-4 leading-7 text-slate-600 dark:text-zinc-400">
     <code class="font-mono">GET /metrics</code> answers Prometheus text: request and error counters, a latency histogram, resident memory, uptime, and build info. It is aggregate only - no bodies, SQL, addresses or user data - and answers 404 while <code class="font-mono">METRICS</code> is unset, 401/403 without the right token when one is configured.
 </p>
 
 <h2 class="mt-10 text-2xl font-semibold tracking-tight">Middleware</h2>
-<p class="mt-3 leading-7 text-slate-600 dark:text-slate-400">
+<p class="mt-3 leading-7 text-slate-600 dark:text-zinc-400">
     A small native chain runs before every request on <code class="font-mono">ns dev</code> and <code class="font-mono">ns serve</code>. It is plain Zig, configured from <code class="font-mono">.env</code> (or exported variables), with no interpreter on the hot path:
 </p>
-<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-slate-800 dark:bg-slate-900"><code># Answer 503 everywhere except these path prefixes
+<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-zinc-800 dark:bg-zinc-900"><code># Answer 503 everywhere except these path prefixes
 MIDDLEWARE_MAINTENANCE=1
 MIDDLEWARE_MAINTENANCE_ALLOW=/health,/docs
 
 # 308 every request whose Host is not example.com (www -> apex, etc.)
 MIDDLEWARE_REDIRECT_HOST=example.com</code></pre>
-<p class="mt-4 leading-7 text-slate-600 dark:text-slate-400">
+<p class="mt-4 leading-7 text-slate-600 dark:text-zinc-400">
     Both entries short-circuit the request: the response is sent instead of the normal page, asset, or API answer. Redirects keep the target (path and query) and always point at <code class="font-mono">https://</code>. Unset variables disable the entry, so nothing changes by default.
 </p>
 
 <h2 class="mt-10 text-2xl font-semibold tracking-tight">Static hosting</h2>
-<p class="mt-3 leading-7 text-slate-600 dark:text-slate-400">
+<p class="mt-3 leading-7 text-slate-600 dark:text-zinc-400">
     If every route is pre-rendered, upload <code class="font-mono">dist/</code> to any static host. The filled <code class="font-mono">404.html</code> keeps error pages styled even when there is no Norsa server behind them.
 </p>
-<p class="mt-3 leading-7 text-slate-600 dark:text-slate-400">
+<p class="mt-3 leading-7 text-slate-600 dark:text-zinc-400">
     A host that serves the site from a sub-path — GitHub Pages serves <code class="font-mono">user.github.io/repo</code> — needs the build to know that path, or the stylesheet and every link point at the domain root. <code class="font-mono">ns build --static</code> asks for it on a terminal, and <code class="font-mono">--base /repo</code> answers it directly. Upload the contents of <code class="font-mono">dist-static/</code> into that path.
 </p>
-<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-slate-800 dark:bg-slate-900"><code>ns build --static --base /norsa
+<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-zinc-800 dark:bg-zinc-900"><code>ns build --static --base /norsa
 ns serve --static   # previews the same /norsa/... urls</code></pre>
 
 <h2 class="mt-10 text-2xl font-semibold tracking-tight">Windows code signing</h2>
-<p class="mt-3 leading-7 text-slate-600 dark:text-slate-400">
+<p class="mt-3 leading-7 text-slate-600 dark:text-zinc-400">
     Windows Smart App Control blocks unsigned executables. Release builds of <code class="font-mono">ns.exe</code> and the extracted <code class="font-mono">norsa-server.exe</code> should be signed with a certificate from a trusted authority. Signing is driven by environment variables and is skipped when no certificate is configured, so ordinary builds are unaffected.
 </p>
-<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-slate-800 dark:bg-slate-900"><code>export NORSA_SIGN_CERT=/path/to/cert.pfx
+<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-zinc-800 dark:bg-zinc-900"><code>export NORSA_SIGN_CERT=/path/to/cert.pfx
 export NORSA_SIGN_PASSWORD=your-password
 bash scripts/build-all.sh
 # or, for the embedded standalone server:
 NORSA_SIGN_CERT=/path/to/cert.pfx NORSA_SIGN_PASSWORD=... zig build -Dtarget=x86_64-windows -Doptimize=ReleaseSmall</code></pre>
-<p class="mt-3 leading-7 text-slate-600 dark:text-slate-400">
+<p class="mt-3 leading-7 text-slate-600 dark:text-zinc-400">
     See <code class="font-mono">README.md</code> for the full release steps, certificate options, and verification commands. Users who cannot obtain a certificate can disable Smart App Control temporarily in Windows Security, run the tool, and re-enable it.
 </p>
 
 <h2 class="mt-10 text-2xl font-semibold tracking-tight">Docker</h2>
-<p class="mt-3 leading-7 text-slate-600 dark:text-slate-400">
+<p class="mt-3 leading-7 text-slate-600 dark:text-zinc-400">
     The standalone server is a static binary, so the runtime image can be empty. Build the bundle and the binary in a Zig stage, then copy three things into <code class="font-mono">scratch</code>:
 </p>
-<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-slate-800 dark:bg-slate-900"><code># Dockerfile
+<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-zinc-800 dark:bg-zinc-900"><code># Dockerfile
 FROM ghcr.io/ziglang/zig:0.17.1 AS build
 WORKDIR /app
 COPY . .
@@ -123,10 +123,10 @@ FROM scratch
 COPY --from=build /app/dist /app/dist
 COPY --from=build /app/norsa-server /app/norsa-server
 WORKDIR /app
-ENV HOST=0.0.0.0 PORT=8080
-EXPOSE 8080
+ENV HOST=0.0.0.0 PORT=6677
+EXPOSE 6677
 ENTRYPOINT ["/app/norsa-server"]</code></pre>
-<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-slate-800 dark:bg-slate-900"><code># .dockerignore
+<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-zinc-800 dark:bg-zinc-900"><code># .dockerignore
 .git
 .zig-cache
 zig-out
@@ -135,18 +135,18 @@ dist-static
 db
 storage
 .env</code></pre>
-<p class="mt-4 leading-7 text-slate-600 dark:text-slate-400">
+<p class="mt-4 leading-7 text-slate-600 dark:text-zinc-400">
     Settings come from the environment at run time (<code class="font-mono">docker run --env-file .env</code>), and the SQLite database plus uploaded files belong on volumes (<code class="font-mono">-v $PWD/db:/app/db -v $PWD/storage:/app/storage</code>). The same image runs on any host or PaaS that accepts a container.
 </p>
 
 <h2 class="mt-10 text-2xl font-semibold tracking-tight">Deploy to Vercel</h2>
-<p class="mt-3 leading-7 text-slate-600 dark:text-slate-400">
+<p class="mt-3 leading-7 text-slate-600 dark:text-zinc-400">
     <code class="font-mono">ns build --vercel</code> writes <code class="font-mono">dist-vercel/</code>: the bundle in <code class="font-mono">dist/</code>, a server binary, <code class="font-mono">server.ts</code>, <code class="font-mono">vercel.json</code>, and <code class="font-mono">package.json</code>. The server is a static linux-musl x86_64 binary, so the same folder builds on any machine.
 </p>
-<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-slate-800 dark:bg-slate-900"><code>ns build --vercel
+<pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-sm leading-7 dark:border-zinc-800 dark:bg-zinc-900"><code>ns build --vercel
 cd dist-vercel
 vercel --cwd .</code></pre>
-<p class="mt-3 leading-7 text-slate-600 dark:text-slate-400">
+<p class="mt-3 leading-7 text-slate-600 dark:text-zinc-400">
     The project's <code class="font-mono">.env</code> is copied into the bundle when it exists, so database and port settings work there too. Otherwise set the variables in Vercel. Vercel runs <code class="font-mono">server.ts</code>, which starts the binary and forwards requests to it.
 </p>
 

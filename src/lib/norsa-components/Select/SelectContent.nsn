@@ -1,5 +1,5 @@
 <norsa:script>
-	type className = default("absolute left-0 top-full z-50 mt-1 min-w-full overflow-hidden rounded-md border border-slate-200 bg-white p-1 text-slate-900 shadow-md opacity-0 scale-95 transition-all duration-130 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-50");
+	type className = default("absolute left-0 top-full z-50 mt-1 min-w-full overflow-hidden rounded-md border border-slate-200 bg-white p-1 text-slate-900 shadow-md opacity-0 scale-95 transition-all duration-130 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50");
 </norsa:script>
 
 <div data-select-content role="listbox" aria-hidden="true" class="hidden {className}">

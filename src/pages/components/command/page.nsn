@@ -7,19 +7,19 @@
 
 <div class="mt-10 grid gap-10 xl:grid-cols-[1fr_12rem]">
     <div class="min-w-0">
-        <div id="preview" data-preview-root class="mt-2 scroll-mt-24 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
-            <div class="flex items-center justify-between gap-3 border-b border-slate-200 px-3 py-2 dark:border-slate-800">
+        <div id="preview" data-preview-root class="mt-2 scroll-mt-24 overflow-hidden rounded-xl border border-slate-200 dark:border-zinc-800">
+            <div class="flex items-center justify-between gap-3 border-b border-slate-200 px-3 py-2 dark:border-zinc-800">
                 <div class="flex items-center gap-1" role="tablist" aria-label="Component preview">
                     <button type="button" role="tab" aria-selected="true" tabindex="0" data-view="preview" class="preview-tab preview-tab-active">Preview</button>
                     <button type="button" role="tab" aria-selected="false" tabindex="-1" data-view="code" class="preview-tab">Code</button>
                 </div>
                 <span data-filename class="font-mono text-xs text-slate-400">Command.nsn</span>
-                <button type="button" data-copy aria-label="Copy code" title="Copy" class="hidden items-center rounded-md p-1 text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white">
+                <button type="button" data-copy aria-label="Copy code" title="Copy" class="hidden items-center rounded-md p-1 text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                 </button>
             </div>
-            <div data-panel="preview" role="tabpanel" class="bg-white p-8 dark:bg-slate-900">
-                <Command class="max-w-sm rounded-lg border border-slate-200 dark:border-slate-800">
+            <div data-panel="preview" role="tabpanel" class="bg-white p-8 dark:bg-zinc-900">
+                <Command class="max-w-sm rounded-lg border border-slate-200 dark:border-zinc-800">
                     <CommandInput placeholder="Type a command or search..." />
                     <CommandList>
                         <CommandEmpty>No results found.</CommandEmpty>
@@ -59,7 +59,7 @@
                 </Command>
             </div>
             <div data-panel="code" role="tabpanel" class="hidden"><div data-code class="overflow-hidden">
-                <pre class="overflow-x-auto bg-slate-50 p-4 font-mono text-xs leading-6 dark:bg-slate-950"><code>&lt;Command class="max-w-sm rounded-lg border"&gt;
+                <pre class="overflow-x-auto bg-slate-50 p-4 font-mono text-xs leading-6 dark:bg-zinc-950"><code>&lt;Command class="max-w-sm rounded-lg border"&gt;
   &lt;CommandInput placeholder="Type a command or search..." /&gt;
   &lt;CommandList&gt;
     &lt;CommandEmpty&gt;No results found.&lt;/CommandEmpty&gt;
@@ -101,13 +101,13 @@
         </div>
 
         <DocsHeading id="installation" title="Installation" />
-        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-400">norsa-components ships with Norsa. Running <code class="font-mono">ns init</code> adds every component to <code class="font-mono">src/lib/norsa-components/</code>; there is no separate registry step.</p>
-        <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">This component lives at <code class="font-mono">src/lib/norsa-components/Command/Command.nsn</code>; sub-components live alongside it in <code class="font-mono">src/lib/norsa-components/Command/</code>.</p>
+        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-zinc-400">norsa-components ships with Norsa. Running <code class="font-mono">ns init</code> adds every component to <code class="font-mono">src/lib/norsa-components/</code>; there is no separate registry step.</p>
+        <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-zinc-400">This component lives at <code class="font-mono">src/lib/norsa-components/Command/Command.nsn</code>; sub-components live alongside it in <code class="font-mono">src/lib/norsa-components/Command/</code>.</p>
         <DocsCodeBlock lang="shell" code="ns init" />
 
         <DocsHeading id="usage" title="Usage" />
-        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-400">Norsa discovers <code class="font-mono">Command.nsn</code> under <code class="font-mono">src/lib/norsa-components/Command/</code>; children render through the component's <code class="font-mono">&lt;slot /&gt;</code>. Compose the palette from <code class="font-mono">CommandInput</code>, <code class="font-mono">CommandList</code>, <code class="font-mono">CommandEmpty</code>, <code class="font-mono">CommandGroup</code>, <code class="font-mono">CommandItem</code>, <code class="font-mono">CommandSeparator</code> and <code class="font-mono">CommandShortcut</code>.</p>
-        <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">The root owns search: typing filters the items, and groups, separators and the empty state hide themselves when nothing matches.</p>
+        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-zinc-400">Norsa discovers <code class="font-mono">Command.nsn</code> under <code class="font-mono">src/lib/norsa-components/Command/</code>; children render through the component's <code class="font-mono">&lt;slot /&gt;</code>. Compose the palette from <code class="font-mono">CommandInput</code>, <code class="font-mono">CommandList</code>, <code class="font-mono">CommandEmpty</code>, <code class="font-mono">CommandGroup</code>, <code class="font-mono">CommandItem</code>, <code class="font-mono">CommandSeparator</code> and <code class="font-mono">CommandShortcut</code>.</p>
+        <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-zinc-400">The root owns search: typing filters the items, and groups, separators and the empty state hide themselves when nothing matches.</p>
         <DocsCodeBlock lang="norsa" code="&lt;Command class=&quot;max-w-sm rounded-lg border&quot;&gt;
   &lt;CommandInput placeholder=&quot;Type a command or search...&quot; /&gt;
   &lt;CommandList&gt;
@@ -136,7 +136,7 @@
 &lt;/Command&gt;" />
 
         <DocsHeading id="composition" title="Composition" />
-        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-400">Use the following composition to build a <code class="font-mono">Command</code>:</p>
+        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-zinc-400">Use the following composition to build a <code class="font-mono">Command</code>:</p>
         <DocsCodeBlock lang="tree" code="Command
 ├── CommandInput
 └── CommandList
@@ -150,19 +150,19 @@
         └── CommandItem" />
 
         <DocsHeading id="basic" title="Basic" />
-        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-400">A simple command menu in a dialog. <code class="font-mono">CommandDialog</code> wraps its children in a <code class="font-mono">Command</code>, so the palette is ready to search.</p>
-        <div id="preview-basic" data-preview-root class="mt-4 scroll-mt-24 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
-            <div class="flex items-center justify-between gap-3 border-b border-slate-200 px-3 py-2 dark:border-slate-800">
+        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-zinc-400">A simple command menu in a dialog. <code class="font-mono">CommandDialog</code> wraps its children in a <code class="font-mono">Command</code>, so the palette is ready to search.</p>
+        <div id="preview-basic" data-preview-root class="mt-4 scroll-mt-24 overflow-hidden rounded-xl border border-slate-200 dark:border-zinc-800">
+            <div class="flex items-center justify-between gap-3 border-b border-slate-200 px-3 py-2 dark:border-zinc-800">
                 <div class="flex items-center gap-1" role="tablist" aria-label="Component preview">
                     <button type="button" role="tab" aria-selected="true" tabindex="0" data-view="preview" class="preview-tab preview-tab-active">Preview</button>
                     <button type="button" role="tab" aria-selected="false" tabindex="-1" data-view="code" class="preview-tab">Code</button>
                 </div>
                 <span data-filename class="font-mono text-xs text-slate-400">Basic.nsn</span>
-                <button type="button" data-copy aria-label="Copy code" title="Copy" class="hidden items-center rounded-md p-1 text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white">
+                <button type="button" data-copy aria-label="Copy code" title="Copy" class="hidden items-center rounded-md p-1 text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                 </button>
             </div>
-            <div data-panel="preview" role="tabpanel" class="bg-white p-8 dark:bg-slate-900">
+            <div data-panel="preview" role="tabpanel" class="bg-white p-8 dark:bg-zinc-900">
                 <Button variant="outline" class="w-fit" onclick={() => window.norsaCommandDialog('basic')}>Open Menu</Button>
                 <CommandDialog id="basic">
                     <CommandInput placeholder="Type a command or search..." />
@@ -186,7 +186,7 @@
                 </CommandDialog>
             </div>
             <div data-panel="code" role="tabpanel" class="hidden"><div data-code class="overflow-hidden">
-                <pre class="overflow-x-auto bg-slate-50 p-4 font-mono text-xs leading-6 dark:bg-slate-950"><code>&lt;Button variant="outline" onclick=&#123;() =&gt; window.norsaCommandDialog('basic')&#125;&gt;
+                <pre class="overflow-x-auto bg-slate-50 p-4 font-mono text-xs leading-6 dark:bg-zinc-950"><code>&lt;Button variant="outline" onclick=&#123;() =&gt; window.norsaCommandDialog('basic')&#125;&gt;
   Open Menu
 &lt;/Button&gt;
 
@@ -205,19 +205,19 @@
         </div>
 
         <DocsHeading id="shortcuts" title="Shortcuts" />
-        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-400">Command items with keyboard shortcuts, aligned to the right with <code class="font-mono">CommandShortcut</code>.</p>
-        <div id="preview-shortcuts" data-preview-root class="mt-4 scroll-mt-24 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
-            <div class="flex items-center justify-between gap-3 border-b border-slate-200 px-3 py-2 dark:border-slate-800">
+        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-zinc-400">Command items with keyboard shortcuts, aligned to the right with <code class="font-mono">CommandShortcut</code>.</p>
+        <div id="preview-shortcuts" data-preview-root class="mt-4 scroll-mt-24 overflow-hidden rounded-xl border border-slate-200 dark:border-zinc-800">
+            <div class="flex items-center justify-between gap-3 border-b border-slate-200 px-3 py-2 dark:border-zinc-800">
                 <div class="flex items-center gap-1" role="tablist" aria-label="Component preview">
                     <button type="button" role="tab" aria-selected="true" tabindex="0" data-view="preview" class="preview-tab preview-tab-active">Preview</button>
                     <button type="button" role="tab" aria-selected="false" tabindex="-1" data-view="code" class="preview-tab">Code</button>
                 </div>
                 <span data-filename class="font-mono text-xs text-slate-400">Shortcuts.nsn</span>
-                <button type="button" data-copy aria-label="Copy code" title="Copy" class="hidden items-center rounded-md p-1 text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white">
+                <button type="button" data-copy aria-label="Copy code" title="Copy" class="hidden items-center rounded-md p-1 text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                 </button>
             </div>
-            <div data-panel="preview" role="tabpanel" class="bg-white p-8 dark:bg-slate-900">
+            <div data-panel="preview" role="tabpanel" class="bg-white p-8 dark:bg-zinc-900">
                 <Button variant="outline" class="w-fit" onclick={() => window.norsaCommandDialog('shortcuts')}>Open Menu</Button>
                 <CommandDialog id="shortcuts">
                     <CommandInput placeholder="Type a command or search..." />
@@ -244,7 +244,7 @@
                 </CommandDialog>
             </div>
             <div data-panel="code" role="tabpanel" class="hidden"><div data-code class="overflow-hidden">
-                <pre class="overflow-x-auto bg-slate-50 p-4 font-mono text-xs leading-6 dark:bg-slate-950"><code>&lt;Button variant="outline" onclick=&#123;() =&gt; window.norsaCommandDialog('shortcuts')&#125;&gt;
+                <pre class="overflow-x-auto bg-slate-50 p-4 font-mono text-xs leading-6 dark:bg-zinc-950"><code>&lt;Button variant="outline" onclick=&#123;() =&gt; window.norsaCommandDialog('shortcuts')&#125;&gt;
   Open Menu
 &lt;/Button&gt;
 
@@ -272,19 +272,19 @@
         </div>
 
         <DocsHeading id="groups" title="Groups" />
-        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-400">A command menu with groups, icons and separators. Groups collapse when their items no longer match.</p>
-        <div id="preview-groups" data-preview-root class="mt-4 scroll-mt-24 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
-            <div class="flex items-center justify-between gap-3 border-b border-slate-200 px-3 py-2 dark:border-slate-800">
+        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-zinc-400">A command menu with groups, icons and separators. Groups collapse when their items no longer match.</p>
+        <div id="preview-groups" data-preview-root class="mt-4 scroll-mt-24 overflow-hidden rounded-xl border border-slate-200 dark:border-zinc-800">
+            <div class="flex items-center justify-between gap-3 border-b border-slate-200 px-3 py-2 dark:border-zinc-800">
                 <div class="flex items-center gap-1" role="tablist" aria-label="Component preview">
                     <button type="button" role="tab" aria-selected="true" tabindex="0" data-view="preview" class="preview-tab preview-tab-active">Preview</button>
                     <button type="button" role="tab" aria-selected="false" tabindex="-1" data-view="code" class="preview-tab">Code</button>
                 </div>
                 <span data-filename class="font-mono text-xs text-slate-400">Groups.nsn</span>
-                <button type="button" data-copy aria-label="Copy code" title="Copy" class="hidden items-center rounded-md p-1 text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white">
+                <button type="button" data-copy aria-label="Copy code" title="Copy" class="hidden items-center rounded-md p-1 text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                 </button>
             </div>
-            <div data-panel="preview" role="tabpanel" class="bg-white p-8 dark:bg-slate-900">
+            <div data-panel="preview" role="tabpanel" class="bg-white p-8 dark:bg-zinc-900">
                 <Button variant="outline" class="w-fit" onclick={() => window.norsaCommandDialog('groups')}>Open Menu</Button>
                 <CommandDialog id="groups">
                     <CommandInput placeholder="Type a command or search..." />
@@ -326,7 +326,7 @@
                 </CommandDialog>
             </div>
             <div data-panel="code" role="tabpanel" class="hidden"><div data-code class="overflow-hidden">
-                <pre class="overflow-x-auto bg-slate-50 p-4 font-mono text-xs leading-6 dark:bg-slate-950"><code>&lt;CommandDialog id="groups"&gt;
+                <pre class="overflow-x-auto bg-slate-50 p-4 font-mono text-xs leading-6 dark:bg-zinc-950"><code>&lt;CommandDialog id="groups"&gt;
   &lt;CommandInput placeholder="Type a command or search..." /&gt;
   &lt;CommandList&gt;
     &lt;CommandEmpty&gt;No results found.&lt;/CommandEmpty&gt;
@@ -368,19 +368,19 @@
         </div>
 
         <DocsHeading id="scrollable" title="Scrollable" />
-        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-400">A long list scrolls inside <code class="font-mono">CommandList</code>; the selected row is kept in view as you arrow through it.</p>
-        <div id="preview-scrollable" data-preview-root class="mt-4 scroll-mt-24 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
-            <div class="flex items-center justify-between gap-3 border-b border-slate-200 px-3 py-2 dark:border-slate-800">
+        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-zinc-400">A long list scrolls inside <code class="font-mono">CommandList</code>; the selected row is kept in view as you arrow through it.</p>
+        <div id="preview-scrollable" data-preview-root class="mt-4 scroll-mt-24 overflow-hidden rounded-xl border border-slate-200 dark:border-zinc-800">
+            <div class="flex items-center justify-between gap-3 border-b border-slate-200 px-3 py-2 dark:border-zinc-800">
                 <div class="flex items-center gap-1" role="tablist" aria-label="Component preview">
                     <button type="button" role="tab" aria-selected="true" tabindex="0" data-view="preview" class="preview-tab preview-tab-active">Preview</button>
                     <button type="button" role="tab" aria-selected="false" tabindex="-1" data-view="code" class="preview-tab">Code</button>
                 </div>
                 <span data-filename class="font-mono text-xs text-slate-400">Scrollable.nsn</span>
-                <button type="button" data-copy aria-label="Copy code" title="Copy" class="hidden items-center rounded-md p-1 text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white">
+                <button type="button" data-copy aria-label="Copy code" title="Copy" class="hidden items-center rounded-md p-1 text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                 </button>
             </div>
-            <div data-panel="preview" role="tabpanel" class="bg-white p-8 dark:bg-slate-900">
+            <div data-panel="preview" role="tabpanel" class="bg-white p-8 dark:bg-zinc-900">
                 <Button variant="outline" class="w-fit" onclick={() => window.norsaCommandDialog('scrollable')}>Open Menu</Button>
                 <CommandDialog id="scrollable">
                     <CommandInput placeholder="Type a command or search..." />
@@ -424,7 +424,7 @@
                 </CommandDialog>
             </div>
             <div data-panel="code" role="tabpanel" class="hidden"><div data-code class="overflow-hidden">
-                <pre class="overflow-x-auto bg-slate-50 p-4 font-mono text-xs leading-6 dark:bg-slate-950"><code>&lt;CommandDialog id="scrollable"&gt;
+                <pre class="overflow-x-auto bg-slate-50 p-4 font-mono text-xs leading-6 dark:bg-zinc-950"><code>&lt;CommandDialog id="scrollable"&gt;
   &lt;CommandInput placeholder="Type a command or search..." /&gt;
   &lt;CommandList&gt;
     &lt;CommandEmpty&gt;No results found.&lt;/CommandEmpty&gt;
@@ -468,20 +468,20 @@
         </div>
 
         <DocsHeading id="standalone" title="Standalone" />
-        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-400">Use <code class="font-mono">Command</code> inline without a dialog. Give an item a <code class="font-mono">value</code> when its label differs from what people search for, and <code class="font-mono">keywords</code> for extra aliases.</p>
-        <div id="preview-standalone" data-preview-root class="mt-4 scroll-mt-24 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
-            <div class="flex items-center justify-between gap-3 border-b border-slate-200 px-3 py-2 dark:border-slate-800">
+        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-zinc-400">Use <code class="font-mono">Command</code> inline without a dialog. Give an item a <code class="font-mono">value</code> when its label differs from what people search for, and <code class="font-mono">keywords</code> for extra aliases.</p>
+        <div id="preview-standalone" data-preview-root class="mt-4 scroll-mt-24 overflow-hidden rounded-xl border border-slate-200 dark:border-zinc-800">
+            <div class="flex items-center justify-between gap-3 border-b border-slate-200 px-3 py-2 dark:border-zinc-800">
                 <div class="flex items-center gap-1" role="tablist" aria-label="Component preview">
                     <button type="button" role="tab" aria-selected="true" tabindex="0" data-view="preview" class="preview-tab preview-tab-active">Preview</button>
                     <button type="button" role="tab" aria-selected="false" tabindex="-1" data-view="code" class="preview-tab">Code</button>
                 </div>
                 <span data-filename class="font-mono text-xs text-slate-400">Standalone.nsn</span>
-                <button type="button" data-copy aria-label="Copy code" title="Copy" class="hidden items-center rounded-md p-1 text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white">
+                <button type="button" data-copy aria-label="Copy code" title="Copy" class="hidden items-center rounded-md p-1 text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                 </button>
             </div>
-            <div data-panel="preview" role="tabpanel" class="bg-white p-8 dark:bg-slate-900">
-                <Command class="max-w-sm rounded-lg border border-slate-200 dark:border-slate-800">
+            <div data-panel="preview" role="tabpanel" class="bg-white p-8 dark:bg-zinc-900">
+                <Command class="max-w-sm rounded-lg border border-slate-200 dark:border-zinc-800">
                     <CommandInput placeholder="Search files..." />
                     <CommandList>
                         <CommandEmpty>No files found.</CommandEmpty>
@@ -505,7 +505,7 @@
                 </Command>
             </div>
             <div data-panel="code" role="tabpanel" class="hidden"><div data-code class="overflow-hidden">
-                <pre class="overflow-x-auto bg-slate-50 p-4 font-mono text-xs leading-6 dark:bg-slate-950"><code>&lt;Command class="max-w-sm rounded-lg border"&gt;
+                <pre class="overflow-x-auto bg-slate-50 p-4 font-mono text-xs leading-6 dark:bg-zinc-950"><code>&lt;Command class="max-w-sm rounded-lg border"&gt;
   &lt;CommandInput placeholder="Search files..." /&gt;
   &lt;CommandList&gt;
     &lt;CommandEmpty&gt;No files found.&lt;/CommandEmpty&gt;
@@ -531,16 +531,16 @@
         </div>
 
         <DocsHeading id="api" title="API Reference" />
-        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-400">Every part of the family accepts <code class="font-mono">class</code>, which is merged onto the element it renders.</p>
+        <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-zinc-400">Every part of the family accepts <code class="font-mono">class</code>, which is merged onto the element it renders.</p>
 
         <DocsApiTable>
-<tr><td class="px-4 py-3 font-mono text-emerald-700 dark:text-emerald-300">Command</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">component</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">—</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">Root container; owns search filtering and the empty state.</td></tr><tr><td class="px-4 py-3 font-mono text-emerald-700 dark:text-emerald-300">placeholder</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">string</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">"Search..."</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400"><code class="font-mono">CommandInput</code> placeholder; renders a search icon and the filter field.</td></tr><tr><td class="px-4 py-3 font-mono text-emerald-700 dark:text-emerald-300">heading</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">string</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">""</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400"><code class="font-mono">CommandGroup</code> heading; the group hides when none of its items match.</td></tr><tr><td class="px-4 py-3 font-mono text-emerald-700 dark:text-emerald-300">value</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">string</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">""</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400"><code class="font-mono">CommandItem</code> searchable text; falls back to the item's content.</td></tr><tr><td class="px-4 py-3 font-mono text-emerald-700 dark:text-emerald-300">keywords</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">string</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">""</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">Extra space-separated terms that also match the item.</td></tr><tr><td class="px-4 py-3 font-mono text-emerald-700 dark:text-emerald-300">disabled</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">boolean</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">"false"</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">Dims the item and blocks clicks when set to <code class="font-mono">"true"</code>.</td></tr><tr><td class="px-4 py-3 font-mono text-emerald-700 dark:text-emerald-300">href</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">string</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">""</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">Renders the item as a link instead of a button.</td></tr><tr><td class="px-4 py-3 font-mono text-emerald-700 dark:text-emerald-300">id</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">string</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">""</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400"><code class="font-mono">CommandDialog</code> name used by <code class="font-mono">window.norsaCommandDialog(id)</code>.</td></tr>
+<tr><td class="px-4 py-3 font-mono text-emerald-700 dark:text-emerald-300">Command</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-zinc-400">component</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-zinc-400">—</td><td class="px-4 py-3 text-slate-600 dark:text-zinc-400">Root container; owns search filtering and the empty state.</td></tr><tr><td class="px-4 py-3 font-mono text-emerald-700 dark:text-emerald-300">placeholder</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-zinc-400">string</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-zinc-400">"Search..."</td><td class="px-4 py-3 text-slate-600 dark:text-zinc-400"><code class="font-mono">CommandInput</code> placeholder; renders a search icon and the filter field.</td></tr><tr><td class="px-4 py-3 font-mono text-emerald-700 dark:text-emerald-300">heading</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-zinc-400">string</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-zinc-400">""</td><td class="px-4 py-3 text-slate-600 dark:text-zinc-400"><code class="font-mono">CommandGroup</code> heading; the group hides when none of its items match.</td></tr><tr><td class="px-4 py-3 font-mono text-emerald-700 dark:text-emerald-300">value</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-zinc-400">string</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-zinc-400">""</td><td class="px-4 py-3 text-slate-600 dark:text-zinc-400"><code class="font-mono">CommandItem</code> searchable text; falls back to the item's content.</td></tr><tr><td class="px-4 py-3 font-mono text-emerald-700 dark:text-emerald-300">keywords</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-zinc-400">string</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-zinc-400">""</td><td class="px-4 py-3 text-slate-600 dark:text-zinc-400">Extra space-separated terms that also match the item.</td></tr><tr><td class="px-4 py-3 font-mono text-emerald-700 dark:text-emerald-300">disabled</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-zinc-400">boolean</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-zinc-400">"false"</td><td class="px-4 py-3 text-slate-600 dark:text-zinc-400">Dims the item and blocks clicks when set to <code class="font-mono">"true"</code>.</td></tr><tr><td class="px-4 py-3 font-mono text-emerald-700 dark:text-emerald-300">href</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-zinc-400">string</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-zinc-400">""</td><td class="px-4 py-3 text-slate-600 dark:text-zinc-400">Renders the item as a link instead of a button.</td></tr><tr><td class="px-4 py-3 font-mono text-emerald-700 dark:text-emerald-300">id</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-zinc-400">string</td><td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-zinc-400">""</td><td class="px-4 py-3 text-slate-600 dark:text-zinc-400"><code class="font-mono">CommandDialog</code> name used by <code class="font-mono">window.norsaCommandDialog(id)</code>.</td></tr>
 </DocsApiTable>
 
         <h3 class="mt-8 text-lg font-semibold">CommandDialog</h3>
-        <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">Renders a centered modal that wraps its children in <code class="font-mono">Command</code>. Open or close it with <code class="font-mono">window.norsaCommandDialog(id)</code>, which toggles when called with no second argument; <code class="font-mono">window.norsaCommandDialog(id, true)</code> and <code class="font-mono">window.norsaCommandDialog(id, false)</code> are explicit. Escape, the overlay, and picking an item close it.</p>
+        <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-zinc-400">Renders a centered modal that wraps its children in <code class="font-mono">Command</code>. Open or close it with <code class="font-mono">window.norsaCommandDialog(id)</code>, which toggles when called with no second argument; <code class="font-mono">window.norsaCommandDialog(id, true)</code> and <code class="font-mono">window.norsaCommandDialog(id, false)</code> are explicit. Escape, the overlay, and picking an item close it.</p>
 
-        <DocsPager prevHref="/components/collapsible" prevLabel="Collapsible" nextHref="/components/context-menu" nextLabel="ContextMenu" />
+        <DocsPager prevHref="/components/combobox" prevLabel="Combobox" nextHref="/components/context-menu" nextLabel="ContextMenu" />
     </div>
 
     <DocsToc>
